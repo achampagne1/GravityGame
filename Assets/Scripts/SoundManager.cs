@@ -4,12 +4,20 @@ using UnityEngine;
 using Cinemachine;
 using UnityEngine.Rendering;
 using System.Xml;
+using System;
+using static UnityEngine.EventSystems.EventTrigger;
+
+public class Gain : MonoBehaviour
+{
+    public float gain = 1f;
+}
 
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager instance;
-    private Dictionary<EntityId, AudioSource> loopingSourceId = new Dictionary<EntityId, AudioSource>();
     private Transform center;
+    private List<GameObject> sounds = new List<GameObject>();
+    private CinemachineBrain brain;
 
     private void Awake()
     {
@@ -21,78 +29,78 @@ public class SoundManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        StartCoroutine(checkForNewCenter());
-        StartCoroutine(soundGarbageCollector());
+        brain = Camera.main.GetComponent<CinemachineBrain>();
     }
 
-    private IEnumerator checkForNewCenter()
+    public void FixedUpdate()
     {
-        while (true)
+        center = brain.ActiveVirtualCamera.VirtualCameraGameObject.transform;
+        for (int i = sounds.Count - 1; i >= 0; i--)
         {
+            GameObject sound = sounds[i];
+            if(sound == null)
+            {
+                sounds.RemoveAt(i);
+            }
+            else
+            {
+                AudioSource soundFx = sound.GetComponent<AudioSource>();
+                Gain gain = sound.GetComponent<Gain>();
+                soundFx.volume = calculateVolume(sound.transform, center, gain.gain);
+            }
+        }
+    }
+
+    public GameObject playSound(AudioClip sound, Transform location, float volume)
+    {
+        GameObject soundObject = null;
+        StartCoroutine(soundBasics(sound, location, soundObject, volume, soundFx =>
+        {
+            float clipLength = soundFx.clip.length;
+            Destroy(soundFx.gameObject, clipLength);
+        }));
+        return soundObject;
+    }
+
+    public GameObject playLoop(AudioClip sound, GameObject spawningObject, float volume)
+    {
+        GameObject soundObject = null;
+        StartCoroutine(soundBasics(sound, spawningObject.transform, soundObject, volume, soundFx =>
+        {
+            soundFx.loop = true;
+        }));
+        return soundObject;
+    }
+
+    public void stopLoop(GameObject soundObject)
+    {
+        Destroy(soundObject);
+    }
+
+    private IEnumerator soundBasics(AudioClip sound, Transform location, GameObject soundObject, float gain, Action<AudioSource> callback)
+    {
+        soundObject = new GameObject("SoundFX");
+        soundObject.transform.parent = location;
+        soundObject.transform.localPosition = Vector3.zero;
+        AudioSource soundFx = soundObject.AddComponent<AudioSource>();
+        soundObject.AddComponent<Gain>().gain = gain;
+
+        soundFx.clip = sound;
+
+        while (center == null)
             yield return new WaitForSeconds(0.5f);
 
-            CinemachineBrain brain = Camera.main.GetComponent<CinemachineBrain>();
-            if (brain != null && brain.ActiveVirtualCamera != null)
-            {
-                center = brain.ActiveVirtualCamera.VirtualCameraGameObject.transform;
-            }
-        }
-    }
+        calculateVolume(location, center, gain);
 
-    public void playSound(AudioClip sound, Transform location, float volume)
-    {
-        AudioSource soundFx = soundBasics(sound, location, volume);
-        float clipLength = soundFx.clip.length;
-        soundFx.gameObject.GetEntityId();
-        Destroy(soundFx.gameObject, clipLength);
-    }
-
-    public void playLoop(AudioClip sound, GameObject spawningObject, float volume)
-    {
-        AudioSource soundFx = soundBasics(sound, spawningObject.transform, volume);
-        soundFx.loop = true;
-        EntityId entityId = spawningObject.GetEntityId();
-        loopingSourceId[entityId] = soundFx;
-    }
-
-    public void stopLoop(GameObject spawningObject)
-    {
-        EntityId entityId = spawningObject.GetEntityId();
-        Destroy(loopingSourceId[entityId]);
-    }
-
-    private AudioSource soundBasics(AudioClip sound, Transform location, float volume)
-    {
-        GameObject soundObject = new GameObject("SoundFX");
-        soundObject.transform.position = location.position;
-        soundObject.transform.parent = transform;
-        AudioSource soundFx = soundObject.AddComponent<AudioSource>();
-        soundFx.clip = sound;
-        float magnitude = (location.position - center.position).magnitude;
-        soundFx.volume = volume / magnitude;
         soundFx.Play();
+        sounds.Add(soundObject);
 
-        return soundFx;
+        callback?.Invoke(soundFx);
     }
 
-    private IEnumerator soundGarbageCollector()
+    private float calculateVolume(Transform pos1,Transform pos2,float gain)
     {
-        while (true)
-        {
-            foreach(EntityId entity in loopingSourceId.Keys)
-            {
-                if (!Resources.EntityIdIsValid(entity))
-                {
-                    AudioSource source = loopingSourceId[entity];
-                    if (source.isPlaying)
-                    {
-                        source.Stop();
-                    }
-                    Destroy(source);
-                    loopingSourceId.Remove(entity);
-                }
-            }
-            yield return new WaitForSeconds(.5f);
-        }
+        float magnitude = (pos1.position - pos2.position).magnitude;
+        return gain / Mathf.Max(magnitude, 0.01f);
     }
 }
