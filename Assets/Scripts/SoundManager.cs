@@ -22,6 +22,7 @@ public class SoundManager : MonoBehaviour
             Destroy(gameObject);
         }
         StartCoroutine(checkForNewCenter());
+        StartCoroutine(soundGarbageCollector());
     }
 
     private IEnumerator checkForNewCenter()
@@ -62,13 +63,36 @@ public class SoundManager : MonoBehaviour
 
     private AudioSource soundBasics(AudioClip sound, Transform location, float volume)
     {
-        AudioSource soundFx = Instantiate(new AudioSource(), location.position, Quaternion.identity);
-        soundFx.transform.parent = transform;
+        GameObject soundObject = new GameObject("SoundFX");
+        soundObject.transform.position = location.position;
+        soundObject.transform.parent = transform;
+        AudioSource soundFx = soundObject.AddComponent<AudioSource>();
         soundFx.clip = sound;
         float magnitude = (location.position - center.position).magnitude;
-        soundFx.volume = volume * (1 / magnitude);
-        soundFx.loop = true;
+        soundFx.volume = volume / magnitude;
         soundFx.Play();
+
         return soundFx;
+    }
+
+    private IEnumerator soundGarbageCollector()
+    {
+        while (true)
+        {
+            foreach(EntityId entity in loopingSourceId.Keys)
+            {
+                if (!Resources.EntityIdIsValid(entity))
+                {
+                    AudioSource source = loopingSourceId[entity];
+                    if (source.isPlaying)
+                    {
+                        source.Stop();
+                    }
+                    Destroy(source);
+                    loopingSourceId.Remove(entity);
+                }
+            }
+            yield return new WaitForSeconds(.5f);
+        }
     }
 }
