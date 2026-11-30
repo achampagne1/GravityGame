@@ -28,6 +28,7 @@ public class SpacePersonController : CharacterController
     private bool hoverFlag = false;
     private bool smokeLatch = false;
     private GameObject jetPackFlameClone;
+    private GameObject jetPackSoundObject;
     private bool holdingLatch = false;
 
     //protected game variables
@@ -122,8 +123,7 @@ public class SpacePersonController : CharacterController
         rotatedY = -gravityDirection.y;
         if (space && groundStopWatch.getElapsedTime()>0.4f && !hoverFlag&& currentFuel > 0)
         {
-            soundEffectSource.clip = jetPackSound;
-            soundEffectSource.Play();
+            jetPackSoundObject = SoundManager.instance.playLoop(jetPackSound, gameObject, 1f);
             hoverFlag = true;
             jetPackFlameClone = Instantiate(jetPackFlame);
             jetPackFlameClone.transform.parent = gameObject.transform;
@@ -133,8 +133,8 @@ public class SpacePersonController : CharacterController
 
         if (!space || currentFuel == 0)
         {
-            if(soundEffectSource.clip == jetPackSound) //NOTE: dont rally like using the clip to determine to stop the sound
-                soundEffectSource.Stop();
+            if(jetPackSoundObject != null)
+                SoundManager.instance.stopLoop(jetPackSoundObject);
             hoverFlag = false;
             Destroy(jetPackFlameClone);
         }

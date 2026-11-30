@@ -53,23 +53,26 @@ public class SoundManager : MonoBehaviour
 
     public GameObject playSound(AudioClip sound, Transform location, float volume)
     {
-        GameObject soundObject = null;
-        StartCoroutine(soundBasics(sound, location, soundObject, volume, soundFx =>
+        GameObject soundObjectReturn = null;
+        StartCoroutine(soundBasics(sound, location, volume, soundObject =>
         {
-            float clipLength = soundFx.clip.length;
-            Destroy(soundFx.gameObject, clipLength);
+            AudioSource sound = soundObject.GetComponent<AudioSource>();
+            float clipLength = sound.clip.length;
+            Destroy(sound.gameObject, clipLength);
+            soundObjectReturn = soundObject;
         }));
-        return soundObject;
+        return soundObjectReturn;
     }
 
     public GameObject playLoop(AudioClip sound, GameObject spawningObject, float volume)
     {
-        GameObject soundObject = null;
-        StartCoroutine(soundBasics(sound, spawningObject.transform, soundObject, volume, soundFx =>
+        GameObject soundObjectReturn = null;
+        StartCoroutine(soundBasics(sound, spawningObject.transform, volume, soundObject =>
         {
-            soundFx.loop = true;
+            soundObject.GetComponent<AudioSource>().loop = true;
+            soundObjectReturn = soundObject;
         }));
-        return soundObject;
+        return soundObjectReturn;
     }
 
     public void stopLoop(GameObject soundObject)
@@ -77,11 +80,13 @@ public class SoundManager : MonoBehaviour
         Destroy(soundObject);
     }
 
-    private IEnumerator soundBasics(AudioClip sound, Transform location, GameObject soundObject, float gain, Action<AudioSource> callback)
+    private IEnumerator soundBasics(AudioClip sound, Transform location, float gain, Action<GameObject> callback)
     {
-        soundObject = new GameObject("SoundFX");
+        GameObject soundObject = new GameObject("SoundFX");
+
         soundObject.transform.parent = location;
         soundObject.transform.localPosition = Vector3.zero;
+
         AudioSource soundFx = soundObject.AddComponent<AudioSource>();
         soundObject.AddComponent<Gain>().gain = gain;
 
@@ -95,7 +100,7 @@ public class SoundManager : MonoBehaviour
         soundFx.Play();
         sounds.Add(soundObject);
 
-        callback?.Invoke(soundFx);
+        callback?.Invoke(soundObject);
     }
 
     private float calculateVolume(Transform pos1,Transform pos2,float gain)

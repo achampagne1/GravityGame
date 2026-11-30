@@ -75,7 +75,6 @@ public class CharacterController : ObjectController,IHealth
     private Coroutine hurtStateCoroutine;
     private bool hurtStateActive;
     private List<AudioClip> materialFootsteps = new List<AudioClip>();
-    protected AudioSource soundEffectSource;
     [SerializeField] private int footStepIndex = 0;
 
     //vectors
@@ -99,15 +98,6 @@ public class CharacterController : ObjectController,IHealth
 
         health = maxHealth;
         characterProps = new List<CharacterProp>();
-
-        try
-        {
-            soundEffectSource = GetComponent<AudioSource>();
-        }
-        catch
-        {
-            Debug.LogError("no attached audio source");
-        }
 
         try
         {
