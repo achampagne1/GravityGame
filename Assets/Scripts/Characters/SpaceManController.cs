@@ -79,6 +79,11 @@ public class SpaceManController : SpacePersonController
                 holdTime.Reset();
             }
         }
+
+        if (Keyboard.current.eKey.isPressed)
+        {
+            interact();
+        }
     }
 
     private Vector2 mouseToDirection(Vector2 inputDirection, Quaternion playerRotation)

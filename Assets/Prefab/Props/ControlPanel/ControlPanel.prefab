@@ -396,6 +396,9 @@ MonoBehaviour:
   normalButton: {fileID: 5882646314100978638}
   depressedButton: {fileID: 3897651878550913919, guid: ab5e5777e032aac4a8d268b3ce31074e,
     type: 3}
+  pressReturnTime: 3
+  press: 0
+  alarmClip: {fileID: 8300000, guid: 68219b5254175a542b6f813eb9eaa60a, type: 3}
 --- !u!1 &3997791811101594376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1339,6 +1342,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Button
       objectReference: {fileID: 0}
+    - target: {fileID: 4838914910318408900, guid: f78b6ee0a8964774caa1975d429dc00d,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e4ad87ac2352a4b4e874a27de11eba1c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

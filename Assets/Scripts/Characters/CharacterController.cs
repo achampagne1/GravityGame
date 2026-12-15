@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Microsoft.Win32.SafeHandles;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public enum CHARACTERSTATE
 {
@@ -56,6 +57,7 @@ public class CharacterController : ObjectController,IHealth
     [SerializeField] private float knockBackDuration = .1f;
     [SerializeField] protected float groundedGracePeriod = 0.1f;
     [SerializeField] private Vector2 hitMarkCenter = new Vector2(-2f,2.5f);
+    [SerializeField] protected float interactRange = 1f;
 
     //protected game variables
     protected bool click = false;
@@ -75,6 +77,8 @@ public class CharacterController : ObjectController,IHealth
     private Coroutine hurtStateCoroutine;
     private bool hurtStateActive;
     private List<AudioClip> materialFootsteps = new List<AudioClip>();
+    private Coroutine interactCheck = null;
+    private List<GameObject> interactables = new List<GameObject>();
     [SerializeField] private int footStepIndex = 0;
 
     //vectors
@@ -88,7 +92,7 @@ public class CharacterController : ObjectController,IHealth
     protected Vector2 bulletStrikeLocation;
     protected Vector2 lookingDirection = Vector2.zero;
 
-    protected List<CharacterProp> characterProps;
+    protected List<CharacterProp> characterProps = new List<CharacterProp>();
 
 
 
@@ -97,7 +101,15 @@ public class CharacterController : ObjectController,IHealth
     {
 
         health = maxHealth;
-        characterProps = new List<CharacterProp>();
+
+        GameObject[] objects = FindObjectsByType<GameObject>();
+        foreach (GameObject obj in objects)
+        {
+            if (obj.GetComponent<IEvent>() != null)
+            {
+                interactables.Add(obj);
+            }
+        }
 
         try
         {
@@ -439,6 +451,20 @@ public class CharacterController : ObjectController,IHealth
         catch
         {
             return;
+        }
+    }
+
+    protected void interact()
+    {
+        foreach(GameObject interactable in interactables)
+        {
+            IEvent interactibleEvent = interactable.GetComponent<IEvent>();
+            float magDistance = (interactable.transform.position - transform.position).magnitude;
+            if (interactibleEvent.interactable && magDistance<interactRange)
+            {
+                interactibleEvent.interact();
+                return;
+            }
         }
     }
 

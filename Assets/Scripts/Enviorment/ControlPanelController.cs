@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ControlPanelController : MonoBehaviour
+public class ControlPanelController : MonoBehaviour,IEvent
 {
     [SerializeField] float flashRate = 1.0f;
     [SerializeField] int minOn = 3;
@@ -14,6 +14,10 @@ public class ControlPanelController : MonoBehaviour
     [SerializeField] float pressReturnTime = 3f;
     [SerializeField] bool press = false;
     [SerializeField] AudioClip alarmClip;
+    [SerializeField] GameObject eventObject;
+    public bool eventVar { get; set; } //this is for its own evetVar
+    public bool interactable { get; set; } = true;
+    private IEvent eventInterface;
     private float pressTime = 0f;
     private bool pressLatch = false;
     private GameObject depressedButtonInstance;
@@ -29,6 +33,7 @@ public class ControlPanelController : MonoBehaviour
         depressedButtonInstance.SetActive(press);
         pressLatch = press;
         audioSource = GetComponent<AudioSource>();
+        eventInterface = eventObject.GetComponent<IEvent>();
 
         foreach (Transform child in transform)
         {
@@ -46,15 +51,17 @@ public class ControlPanelController : MonoBehaviour
 
     void Update()
     {
+
         if (press != pressLatch)
         {
-            normalButton.SetActive(!press);
-
             if(press)
             {
                 SoundManager.instance.playSound(alarmClip, transform, 1f);
                 depressedButtonInstance.SetActive(true);
+                eventInterface.interact();
             }
+            depressedButtonInstance.SetActive(press);
+            normalButton.SetActive(!press);
             pressLatch = press;
         }
 
@@ -88,5 +95,10 @@ public class ControlPanelController : MonoBehaviour
             }
             yield return new WaitForSeconds(flashRate);
         }
+    }
+
+    public void interact()
+    {
+        press = true;
     }
 }

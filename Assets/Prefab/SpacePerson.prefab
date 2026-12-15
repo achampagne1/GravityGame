@@ -256,7 +256,6 @@ GameObject:
   - component: {fileID: 6531168470496589067}
   - component: {fileID: 1239260081404318765}
   - component: {fileID: 8323687981923977175}
-  - component: {fileID: 8934437574257649075}
   - component: {fileID: 6792049584667866684}
   - component: {fileID: 3646752086190817859}
   - component: {fileID: 3662340250099636513}
@@ -434,103 +433,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!82 &8934437574257649075
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6531168470496589063}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 8f1f6767addbb7f48920c5330d2b22ad, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 0.1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &6792049584667866684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -580,6 +482,7 @@ MonoBehaviour:
   updateGravityField: 1
   calculateIsGrounded: 1
   simulated: 1
+  isGrounded: 0
   hitSound: {fileID: 8300000, guid: 31e4f915dcf6e1c43b4fd822b1968560, type: 3}
   explodeTemplate: {fileID: 6680122378165076922, guid: aee5d51fceed3454680cec5eddc0a016,
     type: 3}
@@ -595,8 +498,8 @@ MonoBehaviour:
   knockBackDuration: 0.1
   groundedGracePeriod: 0.1
   hitMarkCenter: {x: -2, y: 2.5}
-  footstepIndex: -1
   space: 0
+  footStepIndex: 0
   jetPackForce: 30
   groundSmokeTime: 0.5
   footOffset: 0.1
@@ -606,8 +509,9 @@ MonoBehaviour:
   jetPackFlame: {fileID: 3859246152096219491, guid: e73ac5e7184a70d40be4d842179e59a0,
     type: 3}
   flameOffset: {x: -4.25, y: -6.5}
+  jetPackSound: {fileID: 8300000, guid: 8f1f6767addbb7f48920c5330d2b22ad, type: 3}
   cameraShift: -110
-  camController: {fileID: 0}
+  camController: {fileID: 6898283208228239933}
   uIHandler: {fileID: 0}
 --- !u!1001 &424432047634515895
 PrefabInstance:
@@ -773,6 +677,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 3619485869089719808}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6898283208228239933 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7890692750123727933, guid: 105085c0f91237d4faa3b183f84b75d1,
+    type: 3}
+  m_PrefabInstance: {fileID: 3619485869089719808}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b1c59303989f4348b6a6d25bf1faa5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4061079089791563674
 PrefabInstance:
   m_ObjectHideFlags: 0
