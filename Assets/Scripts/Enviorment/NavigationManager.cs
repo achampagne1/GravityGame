@@ -36,7 +36,7 @@ public class NavigationManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        runGenerateNavigationMesh = true;
+        //runGenerateNavigationMesh = true;
     }
 
     public void FixedUpdate()
