@@ -81,8 +81,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2131832637
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5057525450379060661, guid: 43c4be899047eaa4ea3a5f5a94fe0ec4,
@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 1693312266950588495}
   - component: {fileID: 1063786517893295816}
   - component: {fileID: 461524258008091452}
+  - component: {fileID: 2664468673648316078}
   m_Layer: 8
   m_Name: Platforms
   m_TagString: Untagged
@@ -189,9 +190,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingLayerID: 174742079
+  m_SortingLayer: -2
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1977844283, guid: 03bf151c5063aaf4cbe06def139fb860, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -386,6 +387,26 @@ PolygonCollider2D:
       - {x: 2.34, y: 3.6399999}
       - {x: 2.45, y: 3.83}
   m_UseDelaunayMesh: 0
+--- !u!114 &2664468673648316078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8772539361656116303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7168cfad7f4e51c47b25ee74ba85a997, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaterialController
+  hitMark: {fileID: 0}
+  dirtThrowThreshold: 5
+  footsteps:
+  - {fileID: 8300000, guid: 734631c44398b004c8940e84c1332ab7, type: 3}
+  - {fileID: 8300000, guid: 5f8482ee224b3dd42b8e6980bed2ace2, type: 3}
+  - {fileID: 8300000, guid: ff85dd901a5b3984896cbf024b806081, type: 3}
+  - {fileID: 8300000, guid: f43bc376309e38340b9958752ef5fa51, type: 3}
+  - {fileID: 8300000, guid: cf7678152655e3a49976aa9c89a901fa, type: 3}
 --- !u!1001 &5226488322830379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -449,6 +470,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7870489952309285618, guid: df7590e43e651b648a81e68a0bf44e51,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -482,6 +508,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_TagString
       value: Hazard
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628160755205020951, guid: cc2ce78429c248e4a98129cb6db1bcbc,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628160755205020951, guid: cc2ce78429c248e4a98129cb6db1bcbc,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628160755205020951, guid: cc2ce78429c248e4a98129cb6db1bcbc,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: 2131832637
       objectReference: {fileID: 0}
     - target: {fileID: 8029611702552395830, guid: cc2ce78429c248e4a98129cb6db1bcbc,
         type: 3}

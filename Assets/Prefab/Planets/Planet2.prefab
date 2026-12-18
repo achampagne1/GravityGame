@@ -84,9 +84,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingLayerID: 2131832637
+  m_SortingLayer: -1
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1940275408494461777, guid: 4c8c45e7ba6c8764db2777f6ff01af5d,
     type: 3}
@@ -503,6 +503,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8777471641704212215, guid: 834420f632ce09e4597e8308f5ada7bd,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -586,6 +591,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883308449470445601, guid: 0366cfb1a6aff6444a40d880e18a876a,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883308449470445601, guid: 0366cfb1a6aff6444a40d880e18a876a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883308449470445601, guid: 0366cfb1a6aff6444a40d880e18a876a,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: 2131832637
       objectReference: {fileID: 0}
     - target: {fileID: 8075655882208111105, guid: 0366cfb1a6aff6444a40d880e18a876a,
         type: 3}

@@ -45,6 +45,30 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: background
+    uniqueID: 1564291297
+    locked: 0
+  - name: prop
+    uniqueID: 3447752021
+    locked: 0
+  - name: item
+    uniqueID: 1903228873
+    locked: 0
+  - name: enemy
+    uniqueID: 3456364789
+    locked: 0
+  - name: npc
+    uniqueID: 4169132629
+    locked: 0
+  - name: player
+    uniqueID: 96821233
+    locked: 0
+  - name: platform
+    uniqueID: 174742079
+    locked: 0
+  - name: planet
+    uniqueID: 2131832637
+    locked: 0
   - name: CameraSortingLayer
     uniqueID: 2662318019
     locked: 0

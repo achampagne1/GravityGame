@@ -110,9 +110,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingLayerID: -847215275
+  m_SortingLayer: -7
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8794397166345728933, guid: 2559486f815862c41b14980ff641e7fa,
     type: 3}
@@ -203,9 +203,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: -847215275
+  m_SortingLayer: -7
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -236144664095453339, guid: 38739b62ec901c244ac7a2fab09a219e,
     type: 3}

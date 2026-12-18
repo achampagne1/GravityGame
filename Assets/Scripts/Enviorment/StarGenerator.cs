@@ -34,7 +34,7 @@ public class StarGenerator : MonoBehaviour
             //starObject.tag = "twinkle";
             SpriteRenderer spriteRenderer = starObject.GetComponent<SpriteRenderer>();
             spriteRenderer.sprite = _starSprites[Random.Range(0, _starSprites.Count)];
-            spriteRenderer.sortingOrder = -102;
+            spriteRenderer.sortingOrder = 0;
             spriteRenderer.color = new Color(1, 1, 1, alpha);
 
             float scale = Random.Range(_minMaxSize.x, _minMaxSize.y);
@@ -55,7 +55,7 @@ public class StarGenerator : MonoBehaviour
             SpriteRenderer planetRenderer = planetObject.GetComponent<SpriteRenderer>();
             planetRenderer.sprite = planetSprites[Random.Range(0, planetSprites.Count)];
             int order = (int)(paralax * -100);
-            planetRenderer.sortingOrder = order;
+            planetRenderer.sortingOrder = 1;
 
             float scale = Random.Range(.1f, .25f); 
             planetObject.transform.SetParent(_starsInstantiatePoint);

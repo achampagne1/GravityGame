@@ -28,6 +28,7 @@ public class PropPlacer : MonoBehaviour
             GameObject prop = new GameObject("prop");
             prop.layer = LayerMask.NameToLayer("prop");
             SpriteRenderer sr = prop.AddComponent<SpriteRenderer>();
+            sr.sortingLayerName = "prop";
             int depth = rand.Next(-90, -85);
             sr.sortingOrder = depth;
 
