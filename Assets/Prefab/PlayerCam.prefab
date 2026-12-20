@@ -113,6 +113,7 @@ GameObject:
   - component: {fileID: 8772004313697816388}
   - component: {fileID: 2659207592033062378}
   - component: {fileID: 7890692750123727933}
+  - component: {fileID: 1545005930374062177}
   m_Layer: 6
   m_Name: PlayerCam
   m_TagString: MainCamera
@@ -188,10 +189,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vcam: {fileID: 2659207592033062378}
-  initialZoom: 20
+  zoomSpeed: 7.5
+  defaultZoom: 20
   duration: 0.05
   shakeMagnitude: 3
   shootMagnitude: 0.05
   shake: 0
   shakeContinuously: 0
   hand: {fileID: 0}
+--- !u!58 &1545005930374062177
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8523549729430537534}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -4}
+  m_Radius: 0.5

@@ -8,7 +8,10 @@ using UnityEngine.Rendering;
 public class VCamController : MonoBehaviour
 {
     public CinemachineVirtualCamera vcam;
-    private float initialZoom = 5f;
+    static private float currentZoom = 20;
+    private ICinemachineCamera highPriorityCam;
+    [SerializeField] float zoomSpeed = 5f;
+    [SerializeField] float defaultZoom = 20f;
     [SerializeField] float duration = .12f;
     [SerializeField] float shakeMagnitude = .2f;
     [SerializeField] float shootMagnitude = 2f;
@@ -17,20 +20,23 @@ public class VCamController : MonoBehaviour
     [SerializeField] GameObject hand;
     private Vector3 originalLocal;
     private Vector2 direction = Vector2.zero;
+    private bool active = false;
 
     void Start()
     {
-        initialZoom = vcam.m_Lens.OrthographicSize;
+        active = isActive();
+        vcam.m_Lens.OrthographicSize = currentZoom;
         originalLocal = new Vector3(transform.localPosition.x,transform.localPosition.y,transform.localPosition.z);
+        foreach (Camera cam in Camera.allCameras)
+        {
+            cam.orthographicSize = currentZoom;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.zKey.isPressed)
-            vcam.m_Lens.OrthographicSize = Mathf.Lerp(vcam.m_Lens.OrthographicSize, 30f, Time.deltaTime*4f);
-        else
-            vcam.m_Lens.OrthographicSize = Mathf.Lerp(vcam.m_Lens.OrthographicSize, initialZoom, Time.deltaTime*4f);
+        active = isActive();
 
         if (shake)
         {
@@ -52,10 +58,40 @@ public class VCamController : MonoBehaviour
              }
         }
 
-        foreach(Camera cam in Camera.allCameras)
+        foreach (Camera cam in Camera.allCameras)
         {
-            cam.orthographicSize = vcam.m_Lens.OrthographicSize;
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize,currentZoom,zoomSpeed * Time.deltaTime);
         }
+
+
+        if (active)
+        {
+            LensSettings lens = vcam.m_Lens;
+            lens.OrthographicSize = Mathf.Lerp(lens.OrthographicSize,currentZoom,zoomSpeed * Time.deltaTime);
+            vcam.m_Lens = lens;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.layer == LayerMask.NameToLayer("cameraZone")&&active)
+        {
+            currentZoom = collision.gameObject.GetComponent<CameraZoneController>().getZoomLevel();
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("cameraZone")&&active)
+        {
+            currentZoom = defaultZoom;
+        }
+    }
+
+    private bool isActive()
+    {
+        CinemachineBrain brain = Camera.main.GetComponent<CinemachineBrain>();
+        return (brain != null && brain.ActiveVirtualCamera is CinemachineVirtualCamera virtualCam);
     }
 
     private IEnumerator shakeFunc()
@@ -108,6 +144,11 @@ public class VCamController : MonoBehaviour
     public void setShake(bool shake)
     {
         this.shake = shake;
+    }
+
+    public static void setZoom(float zoom)
+    {
+        currentZoom = zoom;
     }
 
     public void setShakeContinuously(bool shakeContinuously)

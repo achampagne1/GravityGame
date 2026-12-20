@@ -25,7 +25,7 @@ TagManager:
   - prop
   - npc
   - gravityField
-  - 
+  - cameraZone
   - 
   - 
   - 
@@ -42,9 +42,6 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Default
-    uniqueID: 0
-    locked: 0
   - name: background
     uniqueID: 1564291297
     locked: 0
@@ -68,6 +65,9 @@ TagManager:
     locked: 0
   - name: planet
     uniqueID: 2131832637
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
   - name: CameraSortingLayer
     uniqueID: 2662318019

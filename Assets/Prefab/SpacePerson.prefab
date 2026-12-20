@@ -498,6 +498,7 @@ MonoBehaviour:
   knockBackDuration: 0.1
   groundedGracePeriod: 0.1
   hitMarkCenter: {x: -2, y: 2.5}
+  interactRange: 1
   space: 0
   footStepIndex: 0
   jetPackForce: 30
