@@ -34,6 +34,14 @@ public class ArtificialGravityFieldController : MonoBehaviour
         }
     }
 
+    private void OnTriggerExit2D(Collider2D trigger)
+    {
+        if (!trigger.isTrigger)
+        {
+            trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(Vector2.zero);
+        }
+    }
+
     protected virtual void updateGravityOverride(Collider2D trigger)
     {
         if (type == 1)
@@ -44,14 +52,6 @@ public class ArtificialGravityFieldController : MonoBehaviour
         else
         {
             trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(fieldStrength * (Vector2)(transform.rotation * direction));
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D trigger)
-    {
-        if (!trigger.isTrigger)
-        {
-            trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(Vector2.zero);
         }
     }
 }

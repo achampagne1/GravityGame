@@ -18,6 +18,7 @@ public class SoundManager : MonoBehaviour
     private Transform center;
     private List<GameObject> sounds = new List<GameObject>();
     private CinemachineBrain brain;
+    [SerializeField] private float falloff = 1f;
 
     private void Awake()
     {
@@ -106,6 +107,6 @@ public class SoundManager : MonoBehaviour
     private float calculateVolume(Transform pos1,Transform pos2,float gain)
     {
         float magnitude = (pos1.position - pos2.position).magnitude;
-        return gain / Mathf.Max(magnitude, 0.01f);
+        return gain / Mathf.Max(falloff*magnitude, 0.01f);
     }
 }
