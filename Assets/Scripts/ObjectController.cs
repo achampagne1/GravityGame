@@ -205,4 +205,9 @@ public class ObjectController : MonoBehaviour, ILeft
         return rb;
     }
 
+    public Vector2 getravityDirection()
+    {
+        return gravityDirection;
+    }
+
 }

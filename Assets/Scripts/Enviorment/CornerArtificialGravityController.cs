@@ -2,16 +2,39 @@ using UnityEngine;
 
 public class CornerArtificialGravityController : ArtificialGravityFieldController
 {
-    protected override void updateGravityOverride(Collider2D trigger)
+    [SerializeField] private float transitionTime = .1f;
+    private float transitionStart = 0f;
+    private bool transitioned = false;
+
+    protected override void OnTriggerEnter2D(Collider2D trigger)
     {
-        Vector2 location = trigger.transform.position;
-        Vector2 directionModifier = Vector2.one;
-
-        if (Mathf.Abs(location.y - fieldCollider.bounds.min.y) > Mathf.Abs(location.x - fieldCollider.bounds.min.x))
+        if (!trigger.isTrigger)
         {
-            direction = new Vector2(direction.y, -direction.x);
+            transitionStart = Time.time;
+            updateGravityOverride(trigger);
         }
+    }
 
-        trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(fieldStrength * (Vector2)(transform.rotation * direction));
+    protected override void OnTriggerStay2D(Collider2D trigger)
+    {
+        if (!trigger.isTrigger)
+        {
+            if(!transitioned && Time.time - transitionStart >= transitionTime)
+            {
+                direction = new Vector2(direction.y, -direction.x);
+                transitioned = true;
+            }
+            updateGravityOverride(trigger);
+        }
+    }
+
+    protected override void OnTriggerExit2D(Collider2D trigger)
+    {
+        if (!trigger.isTrigger)
+        {
+            direction = new Vector2(-direction.y, -direction.x);
+            transitioned = false;
+            trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(Vector2.zero);
+        }
     }
 }
