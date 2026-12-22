@@ -18,7 +18,7 @@ public class ArtificialGravityFieldController : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D trigger)
+    protected virtual void OnTriggerEnter2D(Collider2D trigger)
     {
         if(!trigger.isTrigger)
         {
@@ -26,7 +26,7 @@ public class ArtificialGravityFieldController : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay2D(Collider2D trigger)
+    protected virtual void OnTriggerStay2D(Collider2D trigger)
     {
         if (!trigger.isTrigger)
         {
@@ -34,7 +34,7 @@ public class ArtificialGravityFieldController : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit2D(Collider2D trigger)
+    protected virtual void OnTriggerExit2D(Collider2D trigger)
     {
         if (!trigger.isTrigger)
         {
