@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class CornerArtificialGravityController : ArtificialGravityFieldController
 {
-    [SerializeField] private float transitionThreshold = 0.25f;
-
+    [SerializeField] private float lockoutTime = .5f;
+    private float lockoutTimer = 0f;
+    private bool lockedOut = false;
     private bool aboveTransition = false;
+    private bool aboveTransitionLatch = false;
 
     protected override void OnTriggerEnter2D(Collider2D trigger)
     {
@@ -27,7 +29,7 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
         if (!trigger.isTrigger)
         {
             trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(Vector2.zero);
-            aboveTransition = false;
+            lockedOut = false;
         }
     }
 
@@ -35,20 +37,26 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
     {
         Vector2 location = trigger.transform.position;
 
-        float transitionDifference =(location.y - fieldCollider.bounds.min.y) - (location.x - fieldCollider.bounds.min.x);
+        aboveTransition = Mathf.Abs(location.y - fieldCollider.bounds.min.y) > Mathf.Abs(location.x - fieldCollider.bounds.min.x);
 
-        if (!aboveTransition && transitionDifference > transitionThreshold)
+        if (lockedOut && Time.time - lockoutTimer >= lockoutTime)
         {
-            aboveTransition = true;
-            direction = new Vector2(direction.y, -direction.x);
+            lockedOut = false;
         }
-        else if (aboveTransition && transitionDifference < -transitionThreshold)
+
+        if (!lockedOut && aboveTransition != aboveTransitionLatch)
         {
-            aboveTransition = false;
-            direction = new Vector2(direction.y, -direction.x);
+            if(aboveTransition && !aboveTransitionLatch)
+                direction = new Vector2(direction.y, -direction.x);
+            else
+                direction = new Vector2(-direction.y, direction.x);
+
+            lockedOut = true;
+            lockoutTimer = Time.time;
+
+            aboveTransitionLatch = aboveTransition;
         }
 
         trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(fieldStrength * (Vector2)(transform.rotation * direction));
     }
-
 }
