@@ -35,9 +35,13 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
 
     protected override void updateGravityOverride(Collider2D trigger)
     {
-        Vector2 location = trigger.transform.position;
+        Vector2 localPosition = transform.InverseTransformPoint(trigger.transform.position);
 
-        aboveTransition = Mathf.Abs(location.y - fieldCollider.bounds.min.y) > Mathf.Abs(location.x - fieldCollider.bounds.min.x);
+        BoxCollider2D box = fieldCollider as BoxCollider2D;
+        Vector2 localMin = box.offset - box.size * 0.5f;
+        Vector2 localMax = box.offset + box.size * 0.5f;
+
+        aboveTransition = Mathf.Abs(localPosition.y - localMin.y) > Mathf.Abs(localPosition.x - localMin.x);
 
         if (lockedOut && Time.time - lockoutTimer >= lockoutTime)
         {
@@ -46,10 +50,10 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
 
         if (!lockedOut && aboveTransition != aboveTransitionLatch)
         {
-            if(aboveTransition && !aboveTransitionLatch)
-                direction = new Vector2(direction.y, -direction.x);
+            if (aboveTransition && !aboveTransitionLatch)
+                direction = counterclockwise(direction);
             else
-                direction = new Vector2(-direction.y, direction.x);
+                direction = clockwise(direction);
 
             lockedOut = true;
             lockoutTimer = Time.time;
@@ -57,6 +61,17 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
             aboveTransitionLatch = aboveTransition;
         }
 
-        trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(fieldStrength * (Vector2)(transform.rotation * direction));
+        Vector2 worldDirection = transform.TransformDirection(direction).normalized;
+
+        trigger.gameObject.GetComponent<ObjectController>().setGravityOverride(fieldStrength * worldDirection);
+    }
+
+    private Vector2 clockwise(Vector2 direction)
+    {
+        return new Vector2(-direction.y, direction.x);
+    }
+
+    private Vector2 counterclockwise(Vector2 direction) { 
+        return new Vector2(direction.y, -direction.x);
     }
 }
