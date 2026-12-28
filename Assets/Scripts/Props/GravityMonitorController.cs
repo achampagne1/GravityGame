@@ -2,21 +2,27 @@ using UnityEngine;
 
 public class GravityMonitorController : ObjectController
 {
-    [SerializeField] GameObject Arrow;
-    private Vector2 gravityLatch = Vector2.zero;
+    [SerializeField] GameObject arrows;
+    [SerializeField] float spinRate = .5f;
     public override void Start()
     {
         base.Start();
+        foreach (Transform arrow in arrows.transform)
+        {
+            arrow.rotation = Quaternion.FromToRotation(Vector2.down, gravityDirection);
+        }
+
     }
 
     public override void FixedUpdate()
     {
         base.FixedUpdate();
 
-        if (gravityLatch != gravityDirection)
+        Quaternion targetRotation = Quaternion.FromToRotation(Vector2.down,gravityDirection);
+
+        foreach (Transform arrow in arrows.transform)
         {
-            gravityLatch = gravityDirection;
-            Arrow.transform.rotation = Quaternion.FromToRotation(Vector2.down, gravityDirection);
+            arrow.rotation = Quaternion.RotateTowards(arrow.rotation,targetRotation,spinRate * Time.deltaTime);
         }
     }
 }

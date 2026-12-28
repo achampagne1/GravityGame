@@ -252,7 +252,8 @@ public class UIHandler : MonoBehaviour
                 pauseContainer.style.opacity = 0;
             }
         }
-        if (eKey.wasPressedWithCooldown()&&!escapeClicked)
+        //NO longer used. REMOVE?
+        /*if (eKey.wasPressedWithCooldown()&&!escapeClicked)
         {
             eClicked = !eClicked;
             if (eClicked)
@@ -269,7 +270,7 @@ public class UIHandler : MonoBehaviour
                 StopCoroutine(moveScanLinesCoroutine);
                 objectiveContainer.style.opacity = 0;
             }
-        }
+        }*/
         //coms lokcout is needed so the player cant retract coms when new text is supposed to be displayed
         //it automatically "pulls it back down" however, if there is more text inconversation 
         if (rKey.wasPressedWithCooldown() && up)

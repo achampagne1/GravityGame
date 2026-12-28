@@ -14,10 +14,9 @@ public class ControlPanelController : MonoBehaviour,IEvent
     [SerializeField] float pressReturnTime = 3f;
     [SerializeField] bool press = false;
     [SerializeField] AudioClip alarmClip;
-    [SerializeField] GameObject eventObject;
+    [SerializeField] List<GameObject> eventObjects;
     public bool eventVar { get; set; } //this is for its own evetVar
     public bool interactable { get; set; } = true;
-    private IEvent eventInterface;
     private float pressTime = 0f;
     private bool pressLatch = false;
     private GameObject depressedButtonInstance;
@@ -33,7 +32,6 @@ public class ControlPanelController : MonoBehaviour,IEvent
         depressedButtonInstance.SetActive(press);
         pressLatch = press;
         audioSource = GetComponent<AudioSource>();
-        eventInterface = eventObject.GetComponent<IEvent>();
 
         foreach (Transform child in transform)
         {
@@ -58,7 +56,18 @@ public class ControlPanelController : MonoBehaviour,IEvent
             {
                 SoundManager.instance.playSound(alarmClip, transform, 1f);
                 depressedButtonInstance.SetActive(true);
-                eventInterface.interact();
+                foreach(GameObject eventObject in eventObjects)
+                {
+                    IEvent eventInterface = eventObject.GetComponent<IEvent>();
+                    if (eventInterface != null)
+                    {
+                        eventInterface.interact();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Object " + eventObject.name + " does not implement IEvent interface.");
+                    }
+                }
             }
             depressedButtonInstance.SetActive(press);
             normalButton.SetActive(!press);

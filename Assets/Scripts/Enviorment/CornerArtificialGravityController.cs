@@ -8,22 +8,6 @@ public class CornerArtificialGravityController : ArtificialGravityFieldControlle
     private bool aboveTransition = false;
     private bool aboveTransitionLatch = false;
 
-    protected override void OnTriggerEnter2D(Collider2D trigger)
-    {
-        if (!trigger.isTrigger)
-        {
-            updateGravityOverride(trigger);
-        }
-    }
-
-    protected override void OnTriggerStay2D(Collider2D trigger)
-    {
-        if (!trigger.isTrigger)
-        {
-            updateGravityOverride(trigger);
-        }
-    }
-
     protected override void OnTriggerExit2D(Collider2D trigger)
     {
         if (!trigger.isTrigger)

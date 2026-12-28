@@ -21,6 +21,8 @@ public class VCamController : MonoBehaviour
     private Vector3 originalLocal;
     private Vector2 direction = Vector2.zero;
     private bool active = false;
+    private readonly Dictionary<Collider2D, CameraZoneController> cameraZones = new Dictionary<Collider2D, CameraZoneController>();
+    private readonly List<Collider2D> cameraZoneOrder = new List<Collider2D>();
 
     void Start()
     {
@@ -76,7 +78,14 @@ public class VCamController : MonoBehaviour
     {
         if(collision.gameObject.layer == LayerMask.NameToLayer("cameraZone")&&active)
         {
-            currentZoom = collision.gameObject.GetComponent<CameraZoneController>().getZoomLevel();
+            CameraZoneController cameraZone = collision.GetComponent<CameraZoneController>();
+            
+            if (!cameraZones.ContainsKey(collision))
+            {
+                cameraZones.Add(collision, cameraZone);
+                cameraZoneOrder.Add(collision);
+            }
+            currentZoom = cameraZone.getZoomLevel();
         }
     }
 
@@ -84,7 +93,20 @@ public class VCamController : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("cameraZone")&&active)
         {
-            currentZoom = defaultZoom;
+            if (cameraZones.Remove(collision))
+            {
+                cameraZoneOrder.Remove(collision);
+            }
+
+            if (cameraZoneOrder.Count > 0)
+            {
+                Collider2D latestZoneCollider = cameraZoneOrder[cameraZoneOrder.Count - 1];
+                currentZoom = cameraZones[latestZoneCollider].getZoomLevel();
+            }
+            else
+            {
+                currentZoom = defaultZoom;
+            }
         }
     }
 

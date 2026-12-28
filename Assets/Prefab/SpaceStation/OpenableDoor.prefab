@@ -347,7 +347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
   open: 0
   door: {fileID: 3541525046389031028}
-  openAngle: 90
+  openAngle: 120
   rotationSpeed: 90
 --- !u!1 &8326434619179221626
 GameObject:
