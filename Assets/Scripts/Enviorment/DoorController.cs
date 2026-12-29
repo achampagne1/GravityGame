@@ -37,7 +37,7 @@ public class DoorController : MonoBehaviour,IEvent
         hingePosition = door.transform.localPosition + initialRotation * scaledHingeOffset;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         Quaternion closedRotation = initialRotation;
         Quaternion targetRotation = open

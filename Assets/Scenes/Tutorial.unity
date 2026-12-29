@@ -922,7 +922,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 516a41c87a3373c4a915c73effb75067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialScript
-  playScript: 1
+  playScript: 0
   teleporter: {fileID: 645116964869709272}
   teleporter2: {fileID: 0}
   player: {fileID: 1592595475}
@@ -2967,11 +2967,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5025100313007726014, guid: 142f7d2bed53f894eb30dd2cd054ef8b,
-        type: 3}
-      propertyPath: zoomLevel
-      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 6018019130910641370, guid: 142f7d2bed53f894eb30dd2cd054ef8b,
         type: 3}

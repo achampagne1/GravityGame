@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: CrtMat
-  m_Shader: {fileID: -6465566751694194690, guid: bc2275e93d7789c4baa14f9cac698926,
+  m_Name: GravityDoor
+  m_Shader: {fileID: -6465566751694194690, guid: e759d18467f9e6746b42bac9d35fa6d1,
     type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -38,10 +38,25 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Brightness: 0.1
-    - _Frequency: 1000
-    - _Speed: 0.01
+    - _Count: 20
+    - _Opacity: 1
+    - _ScrollSpeed: -20
+    - _Variation: 1
     m_Colors:
-    - _OverlayColor: {r: 0.22264141, g: 0.22264141, b: 0.22264141, a: 0}
+    - White: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1.4980392, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!114 &7300109502692199334
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
