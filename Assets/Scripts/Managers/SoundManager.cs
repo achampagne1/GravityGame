@@ -19,6 +19,8 @@ public class SoundManager : MonoBehaviour
     private List<GameObject> sounds = new List<GameObject>();
     private CinemachineBrain brain;
     [SerializeField] private float falloff = 1f;
+    [SerializeField] private float maxVolumeDist = 1f;
+    [SerializeField] private float limitDist = 30f;
 
     private void Awake()
     {
@@ -96,7 +98,7 @@ public class SoundManager : MonoBehaviour
         while (center == null)
             yield return new WaitForSeconds(0.5f);
 
-        calculateVolume(location, center, gain);
+        soundFx.volume = calculateVolume(location, center, gain);
 
         soundFx.Play();
         sounds.Add(soundObject);
@@ -104,9 +106,16 @@ public class SoundManager : MonoBehaviour
         callback?.Invoke(soundObject);
     }
 
-    private float calculateVolume(Transform pos1,Transform pos2,float gain)
+    private float calculateVolume(Transform pos1, Transform pos2, float gain)
     {
-        float magnitude = (pos1.position - pos2.position).magnitude;
-        return gain / Mathf.Max(falloff*magnitude, 0.01f);
+        float magnitude = Vector3.Distance(pos1.position, pos2.position);
+        float distanceVolume = 1f - logarithmicInverseLerp(maxVolumeDist,limitDist,magnitude);
+        return gain * distanceVolume;
+    }
+
+    private float logarithmicInverseLerp(float minDistance, float maxDistance, float value)
+    {
+        value = Mathf.Clamp(value, minDistance, maxDistance);
+        return Mathf.Log(value / minDistance) / Mathf.Log(maxDistance / minDistance);
     }
 }
