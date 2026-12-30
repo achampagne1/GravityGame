@@ -10,33 +10,37 @@ public class GravityDoorController : MonoBehaviour, IEvent
     [SerializeField] private Material green;
     public bool interactable { get; set; } = false;
 
-    private bool openLatch = false;
-
     void Start()
     {
-        openLatch = open;
+        applyState();
     }
 
-    void FixedUpdate()
+    void OnValidate()
     {
-        if (openLatch != open)
-        {
-            particles.SetActive(!open);
-            lines.SetActive(!open);
-            Material doorMaterial = open ? green : red;
-            door.GetComponent<SpriteRenderer>().material = doorMaterial;
-            door.GetComponent<Collider2D>().enabled = !open;
-        }
-        openLatch = open;
+        applyState();
     }
+
+    private void applyState()
+    {
+        particles.SetActive(!open);
+        lines.SetActive(!open);
+
+        Material doorMaterial = open ? green : red;
+        door.GetComponent<SpriteRenderer>().material = doorMaterial;
+
+        Collider2D doorCollider = door.GetComponent<Collider2D>();
+        if (doorCollider != null)
+            doorCollider.enabled = !open;
+    }
+
     public void setOpen(bool open)
     {
         this.open = open;
+        applyState();
     }
 
     public void interact()
     {
         setOpen(!open);
     }
-
 }

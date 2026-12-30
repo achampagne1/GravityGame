@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PropPlacer : MonoBehaviour
 {
+    [SerializeField] bool enabled = true;
     [SerializeField] int amount = 20;
     [SerializeField] int maxTries = 20;
     [SerializeField] float offset = .1f;
