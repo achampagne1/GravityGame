@@ -5114,6 +5114,21 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 3503481325014125013, guid: 418a13a9ccf6ce54497c8e91aaa6755b,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.0333309
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503481325014125013, guid: 418a13a9ccf6ce54497c8e91aaa6755b,
+        type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0013613701
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503481325014125013, guid: 418a13a9ccf6ce54497c8e91aaa6755b,
+        type: 3}
+      propertyPath: m_Offset.y
+      value: 0.040626526
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

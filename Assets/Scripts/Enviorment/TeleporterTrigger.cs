@@ -4,13 +4,11 @@ using UnityEngine;
 
 public class TeleporterTrigger : MonoBehaviour
 {
-    // Start is called before the first frame update
-    [SerializeField] GameObject teleporterObject;
     private TeleporterController teleporterController;
 
     void Start()
     {
-        teleporterController = teleporterObject.GetComponent<TeleporterController>();
+        teleporterController = transform.parent.GetComponent<TeleporterController>();
     }
 
     // Update is called once per frame
@@ -20,13 +18,13 @@ public class TeleporterTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D trigger)
     {
-        if (trigger.gameObject.name == "SpaceMan")
+        if (trigger.gameObject.tag == "Player")
             teleporterController.setPlayerOnPad(true);
     }
 
     private void OnTriggerExit2D(Collider2D trigger)
     {
-        if (trigger.gameObject.name == "SpaceMan")
+        if (trigger.gameObject.tag == "Player")
             teleporterController.setPlayerOnPad(false);
     }
 }

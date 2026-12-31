@@ -158,7 +158,7 @@ public class ObjectController : MonoBehaviour, ILeft
     }
 
 
-    private float getHeight()
+    public float getHeight()
     {
         collider = GetComponent<Collider2D>();
 

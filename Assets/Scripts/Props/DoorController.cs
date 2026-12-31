@@ -58,6 +58,11 @@ public class DoorController : MonoBehaviour,IEvent
         this.open = open;
     }
 
+    public bool getOpen()
+    {
+        return open;
+    }
+
     public void interact()
     {
         setOpen(!open);

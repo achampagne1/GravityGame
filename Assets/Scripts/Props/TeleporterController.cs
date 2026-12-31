@@ -177,4 +177,12 @@ public class TeleporterController : MonoBehaviour
     {
         return playerOnPad;
     }
+
+    public void setAtSpawnPoint(GameObject spawningGameObject)
+    {
+        ObjectController objectController = spawningGameObject.GetComponent<ObjectController>();
+        float objectCenter = objectController.getHeight() / 2f;
+        Vector3 spawnPosition = transform.position + transform.up * objectCenter;
+        spawningGameObject.transform.SetPositionAndRotation(spawnPosition, transform.rotation);
+    }
 }

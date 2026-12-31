@@ -92,6 +92,7 @@ public class UIHandler : MonoBehaviour
     private int leftRightFrameIndex = 0;
     [SerializeField] bool playLeftRightAnimation = false;
     [SerializeField] bool playSpaceAnimation = false;
+    [SerializeField] bool playEAnimation = false;
     [SerializeField] float speed = .05f;
     [SerializeField] float shiftNum = 4f;
     [SerializeField] float screenTextScaler = 100f;
@@ -100,7 +101,8 @@ public class UIHandler : MonoBehaviour
     [SerializeField] Texture2D heartTexture;
     [SerializeField] Texture2D heartBrokenTexture;
     [SerializeField] List<Texture2D> leftRightFrames = new List<Texture2D>();
-    [SerializeField] List<Texture2D> spaceFrames = new List<Texture2D>();
+    [SerializeField] List<Texture2D> spaceFrames     = new List<Texture2D>();
+    [SerializeField] List<Texture2D> eFrames         = new List<Texture2D>();
 
     //object creation
     public static UIHandler instance { get; private set; }
@@ -126,6 +128,7 @@ public class UIHandler : MonoBehaviour
     private VisualElement textBubble;
     private VisualElement leftRight;
     private VisualElement space;
+    private VisualElement e;
     private Label bubbleText;
 
     private Objective currentObjective;
@@ -143,6 +146,7 @@ public class UIHandler : MonoBehaviour
 
     private UIAnimation leftRightAnimation;
     private UIAnimation spaceAnimation;
+    private UIAnimation eAnimation;
 
     private void Awake()
     {
@@ -183,6 +187,7 @@ public class UIHandler : MonoBehaviour
         bubbleText                 = uiDocument.rootVisualElement.Q<Label>("bubbleText");
         leftRight                  = uiDocument.rootVisualElement.Q<VisualElement>("leftRight");
         space                      = uiDocument.rootVisualElement.Q<VisualElement>("space");
+        e                          = uiDocument.rootVisualElement.Q<VisualElement>("e");
         pauseContainer.style.opacity = 0f;
         objectiveContainer.style.opacity = 0f;
         pauseMenu.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
@@ -215,6 +220,10 @@ public class UIHandler : MonoBehaviour
         spaceAnimation.addFrame(spaceFrames[1], .5f);
         spaceAnimation.addFrame(spaceFrames[0], .5f);
         spaceAnimation.addFrame(spaceFrames[1], 1f);
+
+        eAnimation = new UIAnimation(e);
+        eAnimation.addFrame(eFrames[0], 1f);
+        eAnimation.addFrame(eFrames[1], .75f);
     }
 
     // Update is called once per frame
@@ -305,6 +314,16 @@ public class UIHandler : MonoBehaviour
         else {
             spaceAnimation.stopAnimation();
         }
+
+        if (playEAnimation)
+        {
+            eAnimation.startAnimation();
+        }
+        else
+        {
+            eAnimation.stopAnimation();
+        }
+
     }
 
     private IEnumerator shiftOverlayRoutine(float parentTop,VisualElement[] overlayArray)
@@ -416,6 +435,10 @@ public class UIHandler : MonoBehaviour
         else if (name == nameof(spaceAnimation))
         {
             playSpaceAnimation = run;
+        }
+        else if (name == nameof(eAnimation))
+        {
+            playEAnimation = run;
         }
 
         if (run)

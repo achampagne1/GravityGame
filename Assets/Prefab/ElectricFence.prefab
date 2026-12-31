@@ -305,6 +305,7 @@ MonoBehaviour:
   stunTime: 1
   knockBackForce: 30
   audioClip: {fileID: 8300000, guid: b3da25470751d654693ff48b9af835e8, type: 3}
+  volume: 0.3
 --- !u!61 &5105232653162557709
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -8,6 +8,7 @@ public class ElectricFenceController : HazardController
     [SerializeField] private float stunTime = 1f;
     [SerializeField] private float knockBackForce = 30f;
     [SerializeField] private AudioClip audioClip;
+    [SerializeField] private float volume = 1.0f;
     private SpriteRenderer spriteRenderer;
     private Coroutine newFrame;
     private Coroutine forceLocalAddedReset;
@@ -19,7 +20,7 @@ public class ElectricFenceController : HazardController
         spriteRenderer = GetComponent<SpriteRenderer>();
         newFrame = StartCoroutine(chooseNewFrame());
         base.Start();
-        SoundManager.instance.playLoop(audioClip, gameObject, 1.0f);
+        SoundManager.instance.playLoop(audioClip, gameObject, volume);
     }
 
     private IEnumerator chooseNewFrame()
