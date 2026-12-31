@@ -53,6 +53,13 @@ MonoBehaviour:
   sourceAsset: {fileID: 9197481963319205126, guid: 55a6f36c05a0d8d4faacef69fa5ad6c0,
     type: 3}
   m_SortingOrder: 10
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!114 &789602150793835578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,6 +73,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movePercent: 75
+  playLeftRightAnimation: 0
+  playSpaceAnimation: 0
+  playEAnimation: 0
   speed: 0.025
   shiftNum: 0.2
   screenTextScaler: 90
@@ -73,6 +83,18 @@ MonoBehaviour:
   fadeSpeed: 8
   heartTexture: {fileID: 2800000, guid: a6bbfdb8d52b10c44b7fe73e65491973, type: 3}
   heartBrokenTexture: {fileID: 2800000, guid: 5cae145d6f70b794b92538ec48037d78, type: 3}
+  leftRightFrames:
+  - {fileID: 2800000, guid: 6e661ae4c4bb2954f83b53e48bab98c0, type: 3}
+  - {fileID: 2800000, guid: f6ccfea2b0910ef498b390e0e8832ae2, type: 3}
+  - {fileID: 2800000, guid: 5edd990b4ea2c1d4fa946467a7ea129d, type: 3}
+  spaceFrames:
+  - {fileID: 2800000, guid: 1bfc4083cbc28184ca75255cab297ff7, type: 3}
+  - {fileID: 2800000, guid: 118c1a3bb1134774583714032976bc60, type: 3}
+  eFrames:
+  - {fileID: 2800000, guid: 99dd812122841434895fd1b026684715, type: 3}
+  - {fileID: 2800000, guid: e94d816435dc3fe4bb1d9a9f63309ff7, type: 3}
+  renderData: {fileID: 11400000, guid: 150771f91a8dfac47a0f5cd534cdcff1, type: 2}
+  pauseMaterial: {fileID: 2100000, guid: 80b00625ddd20954b8d366af4e41eb11, type: 2}
 --- !u!82 &5460962037734493571
 AudioSource:
   m_ObjectHideFlags: 0
@@ -83,7 +105,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 34927c70fed86294ebb506af6792224d, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 34927c70fed86294ebb506af6792224d, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -180,7 +202,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 26f3084a0913bde4abc2e100e90db918, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 26f3084a0913bde4abc2e100e90db918, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.25
@@ -277,7 +299,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 12f8351c2b640c240842425a02ea3bc3, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 12f8351c2b640c240842425a02ea3bc3, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.1

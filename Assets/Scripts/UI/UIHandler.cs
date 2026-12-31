@@ -5,6 +5,9 @@ using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
 using System.Threading.Tasks;
 using System.Reflection;
+using UnityEngine.Rendering.Universal;
+using System.Linq;
+using System;
 
 public struct UIFrame
 {
@@ -81,7 +84,7 @@ public class UIHandler : MonoBehaviour
     private float parentTop = 0f;
     private float healthBuffer = 0f;
     private float fuelBuffer = 0f;
-    private bool escapeClicked = false;
+    private bool pauseOpen = false;
     private bool eClicked = false;
     private bool coroutineRunning = false;
     private bool acknowledgeComs = false;
@@ -104,15 +107,17 @@ public class UIHandler : MonoBehaviour
     [SerializeField] List<Texture2D> spaceFrames     = new List<Texture2D>();
     [SerializeField] List<Texture2D> eFrames         = new List<Texture2D>();
 
+
     //object creation
     public static UIHandler instance { get; private set; }
+    public event Action<bool> pauseStateChanged;
 
     private VisualElement fuelBar;
     private VisualElement shieldBar;
     private VisualElement heartContainer;
     private VisualElement[] hearts = new VisualElement[10];
     private VisualElement warning;
-    //private VisualElement pauseMenu;
+    private VisualElement pauseMenu;
     //private VisualElement darken;
     //private VisualElement pauseContainer;
     //private VisualElement objectiveContainer;
@@ -129,10 +134,12 @@ public class UIHandler : MonoBehaviour
     private VisualElement leftRight;
     private VisualElement space;
     private VisualElement e;
+
+    private Button returnButton;
     //private Label bubbleText;
 
     //private Objective currentObjective;
-    //private InputSystemHelper escapeKey;
+    private InputSystemHelper escapeKey;
     //private InputSystemHelper eKey;
     //private InputSystemHelper rKey;
 
@@ -170,7 +177,8 @@ public class UIHandler : MonoBehaviour
         heartContainer             = uiDocument.rootVisualElement.Q<VisualElement>("heartContainer");
         hearts                     = heartContainer.Query<VisualElement>("heart").ToList().ToArray();
         warning                    = uiDocument.rootVisualElement.Q<VisualElement>("warning");
-        //pauseMenu                  = uiDocument.rootVisualElement.Q<VisualElement>("pause");
+        pauseMenu                  = uiDocument.rootVisualElement.Q<VisualElement>("pauseMenu");
+        returnButton               = uiDocument.rootVisualElement.Q<Button>("return");
         //pauseContainer             = uiDocument.rootVisualElement.Q<VisualElement>("pauseContainer");
         //darken                     = uiDocument.rootVisualElement.Q<VisualElement>("darken");
         //exitGameButton             = uiDocument.rootVisualElement.Q<Button>("exitGameButton");
@@ -192,7 +200,7 @@ public class UIHandler : MonoBehaviour
         //objectiveContainer.style.opacity = 0f;
         //pauseMenu.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
         //comsOverlay.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
-        //escapeKey = new InputSystemHelper(Keyboard.current.escapeKey);
+        escapeKey = new InputSystemHelper(Keyboard.current.escapeKey);
         //eKey = new InputSystemHelper(Keyboard.current.eKey);
         //rKey = new InputSystemHelper(Keyboard.current.rKey);
         //pauseMenu.style.top = Length.Percent(110);
@@ -200,7 +208,9 @@ public class UIHandler : MonoBehaviour
         //comsAcknowledgeAudioSource = (GetComponents<AudioSource>())[1];
         //tabletHumAudioSource = (GetComponents<AudioSource>())[2];
 
-        for(int i = 0; i < 10; i++)
+        returnButton.RegisterCallback<ClickEvent>(onReturnClicked);
+
+        for (int i = 0; i < 10; i++)
         {
             hearts[i].style.left = Length.Percent(i*10.1f); //10.1 is the amount each heart is shifted by
         }
@@ -224,80 +234,34 @@ public class UIHandler : MonoBehaviour
         eAnimation = new UIAnimation(e);
         eAnimation.addFrame(eFrames[0], 1f);
         eAnimation.addFrame(eFrames[1], .75f);
+
+        List<Button> pauseButtons = pauseMenu.Query<Button>().ToList();
+
+        foreach (Button button in pauseButtons)
+        {
+            button.RegisterCallback<GeometryChangedEvent>(
+                createButtonResizeCallback(button)
+            );
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        //bubbleText.style.fontSize = Screen.width / screenTextScaler;
         if (shieldLevel == 0 && warningCoroutineVariable == null)
             warningCoroutineVariable = StartCoroutine(warningCoroutine());
-        else if(shieldLevel!=0&& warningCoroutineVariable != null)
+        else if (shieldLevel != 0 && warningCoroutineVariable != null)
         {
             warning.style.opacity = 0f;
             StopCoroutine(warningCoroutineVariable);
             warningCoroutineVariable = null;
         }
 
-        /*if (escapeKey.wasPressedWithCooldown()&&!eClicked)
+        if (escapeKey.wasPressedWithCooldown())
         {
-            escapeClicked = !escapeClicked;
-            if (escapeClicked)
-            {
-                //Time.timeScale = 0; //this pauses the scan lines too for some reason
-                StartCoroutine(fadeInHum());
-                pauseMenu.style.top = Length.Percent(0);
-                darken.style.backgroundColor = new Color(0, 0, 0, 0.7f);
-                moveScanLinesCoroutine = StartCoroutine(shiftOverlayRoutine(overlayContainerPause.resolvedStyle.height,overlayArrayPause));
-                pauseContainer.style.opacity = 1;
-            }
-            else
-            {
-                Time.timeScale = 1;
-                StartCoroutine(fadeOutHum());
-                pauseMenu.style.top = Length.Percent(110);
-                darken.style.backgroundColor = new Color(0, 0, 0, 0.0f);
-                StopCoroutine(moveScanLinesCoroutine);
-                pauseContainer.style.opacity = 0;
-            }
-        }*/
-        //NO longer used. REMOVE?
-        /*if (eKey.wasPressedWithCooldown()&&!escapeClicked)
-        {
-            eClicked = !eClicked;
-            if (eClicked)
-            {
-                StartCoroutine(fadeInHum());
-                pauseMenu.style.top = Length.Percent(movePercent);
-                moveScanLinesCoroutine = StartCoroutine(shiftOverlayRoutine(overlayContainerPause.resolvedStyle.height, overlayArrayPause));
-                objectiveContainer.style.opacity = 1;
-            }
-            else
-            {
-                StartCoroutine(fadeOutHum());
-                pauseMenu.style.top = Length.Percent(110);
-                StopCoroutine(moveScanLinesCoroutine);
-                objectiveContainer.style.opacity = 0;
-            }
-        }*/
-        //coms lokcout is needed so the player cant retract coms when new text is supposed to be displayed
-        //it automatically "pulls it back down" however, if there is more text inconversation 
-        /*if (rKey.wasPressedWithCooldown() && up)
-        {
-            comsAcknowledgeAudioSource.PlayOneShot(comsAcknowledgeAudioSource.clip);
-            if (revealBubbleTextCoroutine == null)
-            {
-                acknowledgeComs = true;
-                coms(false);
-            }
-            else //meaning if reveal text is still running
-            {
-                revealOverride = true;
-            }
+            pause();
         }
-        else
-            acknowledgeComs = false;
-        */
+
         if (playLeftRightAnimation)
         {
             leftRightAnimation.startAnimation();
@@ -311,7 +275,8 @@ public class UIHandler : MonoBehaviour
         {
             spaceAnimation.startAnimation();
         }
-        else {
+        else
+        {
             spaceAnimation.stopAnimation();
         }
 
@@ -326,76 +291,32 @@ public class UIHandler : MonoBehaviour
 
     }
 
-    /*private IEnumerator shiftOverlayRoutine(float parentTop,VisualElement[] overlayArray)
-    {
-        while (true)
-        {
-            for (int i = 0; i < 25; i++)
-            {
-                float topInPixels = overlayArray[i].resolvedStyle.top;
-                float topPercent = (topInPixels / parentTop) * 100f;
-                float shiftPixels = (shiftNum / 100f) * parentTop;
-                if (topPercent > 85)
-                    overlayArray[i].style.top = new Length(0, LengthUnit.Pixel);
-                else
-                    overlayArray[i].style.top = new Length(topInPixels + shiftPixels, LengthUnit.Pixel);
-            }
-            yield return new WaitForSecondsRealtime(speed);// Adjust delay for smoother shifting
-        }
-    }*/
     private void exitGame(ClickEvent evt)
     {
         Application.Quit();
     }
 
-    //if complete is true then level complete show. if not then level failed
-    /*public void showLevelEnd(bool complete) //maybe chnge this to a bool, however, level end should only be displayed once
+    private void pause()
     {
-        if (complete)
+        if (!pauseOpen)
         {
-            levelComplete.style.opacity = 1f;
-            levelFailed.style.opacity = 0f;
+            Time.timeScale = 0;
+            pauseMenu.visible = true;
+            pauseOpen = true;
         }
         else
         {
-            levelComplete.style.opacity = 0f;
-            levelFailed.style.opacity = 1f;
+            Time.timeScale = 1;
+            pauseMenu.visible = false;
+            pauseOpen = false;
         }
-        endScreen.style.top = 0f;
-        StartCoroutine(shiftOverlayRoutine(overlayContainerEnd.resolvedStyle.height, overlayArrayEnd));
-    }*/
+        pauseStateChanged?.Invoke(pauseOpen);
+    }
 
-    /*public void coms(bool up)
+    private void onReturnClicked(ClickEvent evt)
     {
-        this.up = up;
-        if (!up)
-        {
-            comsOverlay.style.top = Length.Percent(-100f);
-        }
-        else
-            comsOverlay.style.top = 0f;
-    }*/
-
-    /*private IEnumerator fadeInHum()
-    {
-        tabletHumAudioSource.Play();
-        tabletHumAudioSource.volume = 0f;
-        while (tabletHumAudioSource.volume < .1f)
-        {
-            tabletHumAudioSource.volume += .02f;
-            yield return new WaitForSeconds(.00075f);
-        }
-    }*/
-
-    /*private IEnumerator fadeOutHum()
-    {
-        while (tabletHumAudioSource.volume > 0f)
-        {
-            tabletHumAudioSource.volume -= .02f;
-            yield return new WaitForSeconds(.00075f);
-        }
-        tabletHumAudioSource.Stop();
-    }*/
+        pause();
+    }
 
     private IEnumerator warningCoroutine()
     {
@@ -451,6 +372,52 @@ public class UIHandler : MonoBehaviour
         }
     }
 
+    private EventCallback<GeometryChangedEvent> createButtonResizeCallback(Button button)
+    {
+        bool initialized = false;
+
+        float initialWidth = 0f;
+        float initialFontSize = 0f;
+
+        float initialTopLeftRadius = 0f;
+        float initialTopRightRadius = 0f;
+        float initialBottomLeftRadius = 0f;
+        float initialBottomRightRadius = 0f;
+
+        return evt =>
+        {
+            float currentWidth = evt.newRect.width;
+
+            if (currentWidth <= 0f)
+                return;
+
+            // Capture the original UXML values after the initial layout.
+            if (!initialized)
+            {
+                initialWidth = currentWidth;
+
+                initialFontSize = button.resolvedStyle.fontSize;
+
+                initialTopLeftRadius = button.resolvedStyle.borderTopLeftRadius;
+                initialTopRightRadius = button.resolvedStyle.borderTopRightRadius;
+                initialBottomLeftRadius = button.resolvedStyle.borderBottomLeftRadius;
+                initialBottomRightRadius = button.resolvedStyle.borderBottomRightRadius;
+
+                initialized = true;
+            }
+
+            // Scale everything relative to the original button width.
+            float scale = currentWidth / initialWidth;
+
+            button.style.fontSize = initialFontSize * scale;
+
+            button.style.borderTopLeftRadius = initialTopLeftRadius * scale;
+            button.style.borderTopRightRadius = initialTopRightRadius * scale;
+            button.style.borderBottomLeftRadius = initialBottomLeftRadius * scale;
+            button.style.borderBottomRightRadius = initialBottomRightRadius * scale;
+        };
+    }
+
     public void setHealthValue(float health)
     {
         if (healthBuffer == health)
@@ -487,89 +454,4 @@ public class UIHandler : MonoBehaviour
         shieldBar.style.left = Length.Percent(finalOffset - (shieldLevel / 100f) * (finalOffset - initialOffset));
         this.shieldLevel= shieldLevel;
     }
-
-    /*public void setBubbleText(string text) 
-    {
-        revealBubbleTextCoroutine = StartCoroutine(bubbleTextReveal(insertNewLine(text)));
-
-        string insertNewLine(string text)
-        {
-            const int lineLength = 41;
-            const char insertChar = '\n';
-            string result = text;
-            int iterator = 0;
-            int count = 0;
-            while (iterator < result.Length)
-            {
-                if (count == lineLength)
-                {
-                    int rewind = iterator;
-                    while (true)
-                    {
-                        rewind--;
-                        if (result[rewind] == ' ')
-                        {
-                            result = result.Insert(rewind+1, insertChar.ToString());
-                            iterator = rewind;
-                            break;
-                        }
-                    }
-                    count = 0;
-                }
-                else
-                    count++;
-                iterator++;
-            }
-            /*int iterations = text.Length / lineLength;
-            string result = text;
-
-            for (int i = 1; i <= iterations; i++)
-            {
-                int insertIndex = i * lineLength + (i - 1); // Add (i - 1) to account for previous inserts
-                if (insertIndex < result.Length)
-                    result = result.Insert(insertIndex, insertChar.ToString());
-            }*/
-            //return result;
-        //}
-    //}
-
-    /*private IEnumerator bubbleTextReveal(string text)
-    {
-        if (revealBubbleTextCoroutine != null)
-            StopCoroutine(revealBubbleTextCoroutine);
-
-        coms(true); //pull up coms
-        bubbleText.text = ""; //resets the text bubble
-
-        comsStaticAudioSource.Play();
-        foreach (char character in text)
-        {
-            if (!revealOverride)
-            {
-                bubbleText.text += character;
-                yield return new WaitForSecondsRealtime(textRevealSpeed);
-            }
-            else
-            {
-                bubbleText.text = text; //reveals all text
-                revealOverride = false;
-                break;
-            }
-        }
-        comsStaticAudioSource.Stop();
-        revealBubbleTextCoroutine = null;
-    }*/
-
-    /*public void setCurrentObjective(Objective currentObjective)
-    {
-        this.currentObjective = currentObjective;
-        objectiveContainer.style.backgroundImage = currentObjective.visualElement.resolvedStyle.backgroundImage;
-    }*/
-
-    /*public bool getAcknowledgeComs()
-    {
-        bool temp = acknowledgeComs;
-        acknowledgeComs = false;
-        return temp;
-    }*/
 }

@@ -490,6 +490,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6e9ed1e28bac743820de66f0268fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &312579353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312579349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 493dea2834b0a8c43a5b91dfbf3f4840, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverlayShaderController
+  pauseMaterial: {fileID: 2100000, guid: 80b00625ddd20954b8d366af4e41eb11, type: 2}
+  pauseLineCount: 0
+  normalLineCount: 0
+  pauseVariation: 0
+  normalVariation: 0
 --- !u!4 &335810112 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1045183022527930831, guid: 2689ab4408402db40b09bf9660514237,
@@ -2161,12 +2178,12 @@ PrefabInstance:
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 163.2743
+      value: 15.42
       objectReference: {fileID: 0}
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -44.24661
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
@@ -2176,7 +2193,7 @@ PrefabInstance:
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.30070582
+      value: 0.8660254
       objectReference: {fileID: 0}
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
@@ -2191,7 +2208,7 @@ PrefabInstance:
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.95371693
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4820754451978364282, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
@@ -2273,6 +2290,17 @@ PrefabInstance:
       propertyPath: navigationMeshSize.y
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 6495974381748838253, guid: 180c2d0849ace704da608f2050777c00,
+        type: 3}
+      propertyPath: renderData
+      value: 
+      objectReference: {fileID: 11400000, guid: 150771f91a8dfac47a0f5cd534cdcff1,
+        type: 2}
+    - target: {fileID: 6495974381748838253, guid: 180c2d0849ace704da608f2050777c00,
+        type: 3}
+      propertyPath: pauseMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 80b00625ddd20954b8d366af4e41eb11, type: 2}
     - target: {fileID: 6495974381748838253, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: eFrames.Array.size
@@ -2517,6 +2545,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 312579351}
+    - targetCorrespondingSourceObject: {fileID: 8279485689411568433, guid: 180c2d0849ace704da608f2050777c00,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 312579353}
     - targetCorrespondingSourceObject: {fileID: 1572912211621144778, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       insertIndex: -1

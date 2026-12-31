@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: PauseMat
+  m_Name: OverlayMat
   m_Shader: {fileID: -6465566751694194690, guid: e71917db69c8ca2479b0d788d3d98230,
     type: 3}
   m_Parent: {fileID: 0}
@@ -38,10 +38,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Count: 1500
-    - _Intensity: 1.5
+    - _Count: 2000
+    - _Float: 0
+    - _Intensity: 0.5
     - _ScrollSpeed: 10
-    - _Variation: 1
+    - _Spacing: 3
+    - _TearSpeed: 0.2
+    - _TearWidth: 0.02
+    - _UnscaledTime: 179.30745
+    - _Variation: 0.3
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
