@@ -112,36 +112,36 @@ public class UIHandler : MonoBehaviour
     private VisualElement heartContainer;
     private VisualElement[] hearts = new VisualElement[10];
     private VisualElement warning;
-    private VisualElement pauseMenu;
-    private VisualElement darken;
-    private VisualElement pauseContainer;
-    private VisualElement objectiveContainer;
-    private VisualElement exitGameButton;
-    private VisualElement overlayContainerPause;
-    private VisualElement overlayContainerEnd;
-    private VisualElement[] overlayArrayPause = new VisualElement[25];
-    private VisualElement[] overlayArrayEnd = new VisualElement[25];
-    private VisualElement endScreen;
-    private VisualElement levelComplete;
-    private VisualElement levelFailed;
-    private VisualElement comsOverlay;
-    private VisualElement textBubble;
+    //private VisualElement pauseMenu;
+    //private VisualElement darken;
+    //private VisualElement pauseContainer;
+    //private VisualElement objectiveContainer;
+    //private VisualElement exitGameButton;
+    //private VisualElement overlayContainerPause;
+    //private VisualElement overlayContainerEnd;
+    //private VisualElement[] overlayArrayPause = new VisualElement[25];
+    //private VisualElement[] overlayArrayEnd = new VisualElement[25];
+    //private VisualElement endScreen;
+    //private VisualElement levelComplete;
+    //private VisualElement levelFailed;
+    //private VisualElement comsOverlay;
+    //private VisualElement textBubble;
     private VisualElement leftRight;
     private VisualElement space;
     private VisualElement e;
-    private Label bubbleText;
+    //private Label bubbleText;
 
-    private Objective currentObjective;
-    private InputSystemHelper escapeKey;
-    private InputSystemHelper eKey;
-    private InputSystemHelper rKey;
+    //private Objective currentObjective;
+    //private InputSystemHelper escapeKey;
+    //private InputSystemHelper eKey;
+    //private InputSystemHelper rKey;
 
-    private AudioSource comsStaticAudioSource;
-    private AudioSource comsAcknowledgeAudioSource;
-    private AudioSource tabletHumAudioSource;
+    //private AudioSource comsStaticAudioSource;
+    //private AudioSource comsAcknowledgeAudioSource;
+    //private AudioSource tabletHumAudioSource;
 
-    private Coroutine moveScanLinesCoroutine = null;
-    private Coroutine revealBubbleTextCoroutine = null;
+    //private Coroutine moveScanLinesCoroutine = null;
+    //private Coroutine revealBubbleTextCoroutine = null;
     private Coroutine warningCoroutineVariable = null;
 
     private UIAnimation leftRightAnimation;
@@ -170,35 +170,35 @@ public class UIHandler : MonoBehaviour
         heartContainer             = uiDocument.rootVisualElement.Q<VisualElement>("heartContainer");
         hearts                     = heartContainer.Query<VisualElement>("heart").ToList().ToArray();
         warning                    = uiDocument.rootVisualElement.Q<VisualElement>("warning");
-        pauseMenu                  = uiDocument.rootVisualElement.Q<VisualElement>("pause");
-        pauseContainer             = uiDocument.rootVisualElement.Q<VisualElement>("pauseContainer");
-        darken                     = uiDocument.rootVisualElement.Q<VisualElement>("darken");
-        exitGameButton             = uiDocument.rootVisualElement.Q<Button>("exitGameButton");
-        objectiveContainer         = uiDocument.rootVisualElement.Q<VisualElement>("text");
-        overlayContainerPause      = uiDocument.rootVisualElement.Q<VisualElement>("overlayContainer");
-        overlayArrayPause          = overlayContainerPause.Query<VisualElement>("overlay").ToList().ToArray();
-        overlayContainerEnd        = uiDocument.rootVisualElement.Q<VisualElement>("overlayContainerEnd");
-        overlayArrayEnd            = overlayContainerEnd.Query<VisualElement>("overlayEnd").ToList().ToArray();
-        endScreen                  = uiDocument.rootVisualElement.Q<VisualElement>("endScreen");
-        levelComplete              = uiDocument.rootVisualElement.Q<VisualElement>("levelComplete");
-        levelFailed                = uiDocument.rootVisualElement.Q<VisualElement>("levelFailed");
-        comsOverlay                = uiDocument.rootVisualElement.Q<VisualElement>("coms");
-        textBubble                 = uiDocument.rootVisualElement.Q<VisualElement>("textBubble");
-        bubbleText                 = uiDocument.rootVisualElement.Q<Label>("bubbleText");
+        //pauseMenu                  = uiDocument.rootVisualElement.Q<VisualElement>("pause");
+        //pauseContainer             = uiDocument.rootVisualElement.Q<VisualElement>("pauseContainer");
+        //darken                     = uiDocument.rootVisualElement.Q<VisualElement>("darken");
+        //exitGameButton             = uiDocument.rootVisualElement.Q<Button>("exitGameButton");
+        //objectiveContainer         = uiDocument.rootVisualElement.Q<VisualElement>("text");
+        //overlayContainerPause      = uiDocument.rootVisualElement.Q<VisualElement>("overlayContainer");
+        //overlayArrayPause          = overlayContainerPause.Query<VisualElement>("overlay").ToList().ToArray();
+        //overlayContainerEnd        = uiDocument.rootVisualElement.Q<VisualElement>("overlayContainerEnd");
+        //overlayArrayEnd            = overlayContainerEnd.Query<VisualElement>("overlayEnd").ToList().ToArray();
+        //endScreen                  = uiDocument.rootVisualElement.Q<VisualElement>("endScreen");
+        //levelComplete              = uiDocument.rootVisualElement.Q<VisualElement>("levelComplete");
+        //levelFailed                = uiDocument.rootVisualElement.Q<VisualElement>("levelFailed");
+        //comsOverlay                = uiDocument.rootVisualElement.Q<VisualElement>("coms");
+        //textBubble                 = uiDocument.rootVisualElement.Q<VisualElement>("textBubble");
+        //bubbleText                 = uiDocument.rootVisualElement.Q<Label>("bubbleText");
         leftRight                  = uiDocument.rootVisualElement.Q<VisualElement>("leftRight");
         space                      = uiDocument.rootVisualElement.Q<VisualElement>("space");
         e                          = uiDocument.rootVisualElement.Q<VisualElement>("e");
-        pauseContainer.style.opacity = 0f;
-        objectiveContainer.style.opacity = 0f;
-        pauseMenu.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
-        comsOverlay.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
-        escapeKey = new InputSystemHelper(Keyboard.current.escapeKey);
-        eKey = new InputSystemHelper(Keyboard.current.eKey);
-        rKey = new InputSystemHelper(Keyboard.current.rKey);
-        pauseMenu.style.top = Length.Percent(110);
-        comsStaticAudioSource = (GetComponents<AudioSource>())[0];
-        comsAcknowledgeAudioSource = (GetComponents<AudioSource>())[1];
-        tabletHumAudioSource = (GetComponents<AudioSource>())[2];
+        //pauseContainer.style.opacity = 0f;
+        //objectiveContainer.style.opacity = 0f;
+        //pauseMenu.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
+        //comsOverlay.style.transitionDuration = new List<TimeValue> { new TimeValue(0.25f, TimeUnit.Second) };
+        //escapeKey = new InputSystemHelper(Keyboard.current.escapeKey);
+        //eKey = new InputSystemHelper(Keyboard.current.eKey);
+        //rKey = new InputSystemHelper(Keyboard.current.rKey);
+        //pauseMenu.style.top = Length.Percent(110);
+        //comsStaticAudioSource = (GetComponents<AudioSource>())[0];
+        //comsAcknowledgeAudioSource = (GetComponents<AudioSource>())[1];
+        //tabletHumAudioSource = (GetComponents<AudioSource>())[2];
 
         for(int i = 0; i < 10; i++)
         {
@@ -207,7 +207,7 @@ public class UIHandler : MonoBehaviour
 
         warning.style.opacity = 0f;
 
-        exitGameButton.RegisterCallback<ClickEvent>(exitGame); //gotta figure this out
+        //exitGameButton.RegisterCallback<ClickEvent>(exitGame); //gotta figure this out
 
         leftRightAnimation = new UIAnimation(leftRight);
         leftRightAnimation.addFrame(leftRightFrames[0], 1f);
@@ -229,7 +229,7 @@ public class UIHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        bubbleText.style.fontSize = Screen.width / screenTextScaler;
+        //bubbleText.style.fontSize = Screen.width / screenTextScaler;
         if (shieldLevel == 0 && warningCoroutineVariable == null)
             warningCoroutineVariable = StartCoroutine(warningCoroutine());
         else if(shieldLevel!=0&& warningCoroutineVariable != null)
@@ -239,7 +239,7 @@ public class UIHandler : MonoBehaviour
             warningCoroutineVariable = null;
         }
 
-        if (escapeKey.wasPressedWithCooldown()&&!eClicked)
+        /*if (escapeKey.wasPressedWithCooldown()&&!eClicked)
         {
             escapeClicked = !escapeClicked;
             if (escapeClicked)
@@ -260,7 +260,7 @@ public class UIHandler : MonoBehaviour
                 StopCoroutine(moveScanLinesCoroutine);
                 pauseContainer.style.opacity = 0;
             }
-        }
+        }*/
         //NO longer used. REMOVE?
         /*if (eKey.wasPressedWithCooldown()&&!escapeClicked)
         {
@@ -282,7 +282,7 @@ public class UIHandler : MonoBehaviour
         }*/
         //coms lokcout is needed so the player cant retract coms when new text is supposed to be displayed
         //it automatically "pulls it back down" however, if there is more text inconversation 
-        if (rKey.wasPressedWithCooldown() && up)
+        /*if (rKey.wasPressedWithCooldown() && up)
         {
             comsAcknowledgeAudioSource.PlayOneShot(comsAcknowledgeAudioSource.clip);
             if (revealBubbleTextCoroutine == null)
@@ -297,7 +297,7 @@ public class UIHandler : MonoBehaviour
         }
         else
             acknowledgeComs = false;
-
+        */
         if (playLeftRightAnimation)
         {
             leftRightAnimation.startAnimation();
@@ -326,7 +326,7 @@ public class UIHandler : MonoBehaviour
 
     }
 
-    private IEnumerator shiftOverlayRoutine(float parentTop,VisualElement[] overlayArray)
+    /*private IEnumerator shiftOverlayRoutine(float parentTop,VisualElement[] overlayArray)
     {
         while (true)
         {
@@ -342,14 +342,14 @@ public class UIHandler : MonoBehaviour
             }
             yield return new WaitForSecondsRealtime(speed);// Adjust delay for smoother shifting
         }
-    }
+    }*/
     private void exitGame(ClickEvent evt)
     {
         Application.Quit();
     }
 
     //if complete is true then level complete show. if not then level failed
-    public void showLevelEnd(bool complete) //maybe chnge this to a bool, however, level end should only be displayed once
+    /*public void showLevelEnd(bool complete) //maybe chnge this to a bool, however, level end should only be displayed once
     {
         if (complete)
         {
@@ -363,9 +363,9 @@ public class UIHandler : MonoBehaviour
         }
         endScreen.style.top = 0f;
         StartCoroutine(shiftOverlayRoutine(overlayContainerEnd.resolvedStyle.height, overlayArrayEnd));
-    }
+    }*/
 
-    public void coms(bool up)
+    /*public void coms(bool up)
     {
         this.up = up;
         if (!up)
@@ -374,9 +374,9 @@ public class UIHandler : MonoBehaviour
         }
         else
             comsOverlay.style.top = 0f;
-    }
+    }*/
 
-    private IEnumerator fadeInHum()
+    /*private IEnumerator fadeInHum()
     {
         tabletHumAudioSource.Play();
         tabletHumAudioSource.volume = 0f;
@@ -385,9 +385,9 @@ public class UIHandler : MonoBehaviour
             tabletHumAudioSource.volume += .02f;
             yield return new WaitForSeconds(.00075f);
         }
-    }
+    }*/
 
-    private IEnumerator fadeOutHum()
+    /*private IEnumerator fadeOutHum()
     {
         while (tabletHumAudioSource.volume > 0f)
         {
@@ -395,7 +395,7 @@ public class UIHandler : MonoBehaviour
             yield return new WaitForSeconds(.00075f);
         }
         tabletHumAudioSource.Stop();
-    }
+    }*/
 
     private IEnumerator warningCoroutine()
     {
@@ -488,7 +488,7 @@ public class UIHandler : MonoBehaviour
         this.shieldLevel= shieldLevel;
     }
 
-    public void setBubbleText(string text) 
+    /*public void setBubbleText(string text) 
     {
         revealBubbleTextCoroutine = StartCoroutine(bubbleTextReveal(insertNewLine(text)));
 
@@ -529,11 +529,11 @@ public class UIHandler : MonoBehaviour
                 if (insertIndex < result.Length)
                     result = result.Insert(insertIndex, insertChar.ToString());
             }*/
-            return result;
-        }
-    }
+            //return result;
+        //}
+    //}
 
-    private IEnumerator bubbleTextReveal(string text)
+    /*private IEnumerator bubbleTextReveal(string text)
     {
         if (revealBubbleTextCoroutine != null)
             StopCoroutine(revealBubbleTextCoroutine);
@@ -558,18 +558,18 @@ public class UIHandler : MonoBehaviour
         }
         comsStaticAudioSource.Stop();
         revealBubbleTextCoroutine = null;
-    }
+    }*/
 
-    public void setCurrentObjective(Objective currentObjective)
+    /*public void setCurrentObjective(Objective currentObjective)
     {
         this.currentObjective = currentObjective;
         objectiveContainer.style.backgroundImage = currentObjective.visualElement.resolvedStyle.backgroundImage;
-    }
+    }*/
 
-    public bool getAcknowledgeComs()
+    /*public bool getAcknowledgeComs()
     {
         bool temp = acknowledgeComs;
         acknowledgeComs = false;
         return temp;
-    }
+    }*/
 }

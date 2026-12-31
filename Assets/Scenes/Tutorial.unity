@@ -921,7 +921,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 516a41c87a3373c4a915c73effb75067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialScript
-  playScript: 1
+  playScript: 0
   teleporter: {fileID: 133354624}
   teleporter2: {fileID: 714953384}
   player: {fileID: 1592595475}
@@ -2036,12 +2036,12 @@ PrefabInstance:
     - target: {fileID: 2373124566056460288, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 196.2
+      value: 160.98
       objectReference: {fileID: 0}
     - target: {fileID: 2373124566056460288, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -73.18
+      value: -40.97
       objectReference: {fileID: 0}
     - target: {fileID: 2373124566056460288, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
@@ -2161,12 +2161,12 @@ PrefabInstance:
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 198.49431
+      value: 163.2743
       objectReference: {fileID: 0}
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -76.45661
+      value: -44.24661
       objectReference: {fileID: 0}
     - target: {fileID: 4318225549141216854, guid: 180c2d0849ace704da608f2050777c00,
         type: 3}

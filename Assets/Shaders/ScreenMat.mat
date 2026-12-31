@@ -55,10 +55,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Count: 10
-    - _Intensity: 1.4
+    - _Count: 8
+    - _Intensity: 1
     - _ScrollSpeed: 5
-    - _Variation: 0.1
+    - _Variation: 1
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -199,7 +199,7 @@ public class TutorialScript : MonoBehaviour
                 //(Mathf.Abs(player.transform.position.x) > playArea[0] || Mathf.Abs(player.transform.position.y) > playArea[1])||
                 spaceManController.getCurrentFuel()==0)
             {
-                uIHandler.showLevelEnd(false);
+                //uIHandler.showLevelEnd(false);
                 yield return new WaitForSeconds(5f);
                 SceneManager.LoadScene("MainMenu");
             }

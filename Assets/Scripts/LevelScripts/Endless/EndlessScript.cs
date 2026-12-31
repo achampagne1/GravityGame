@@ -61,7 +61,7 @@ public class EndlessScript : MonoBehaviour
 
         //pulls up coms and displayes general text
         yield return new WaitForSeconds(1f); //tiny delay for loading
-        uIHandler.setBubbleText("Sorry Kid, we cant rescue you. You're on your own. All we can do is drop in fuel and med kits");
+        //uIHandler.setBubbleText("Sorry Kid, we cant rescue you. You're on your own. All we can do is drop in fuel and med kits");
         yield return new WaitForSeconds(.1f); //tiny delay for loading
 
         //sets level to 1
@@ -91,7 +91,7 @@ public class EndlessScript : MonoBehaviour
                 (Mathf.Abs(player.transform.position.x) > playArea[0] || Mathf.Abs(player.transform.position.y) > playArea[1]) ||
                 spaceManController.getCurrentFuel() == 0)
             {
-                uIHandler.showLevelEnd(false);
+                //uIHandler.showLevelEnd(false);
                 yield return new WaitForSeconds(5f);
                 SceneManager.LoadScene("MainMenu");
             }
@@ -101,28 +101,29 @@ public class EndlessScript : MonoBehaviour
 
     private bool acknowledgeOrWait()
     {
+        return true;
         if (!eventTimer.getIsRunning())
             eventTimer.startTimer();
-        if (uIHandler.getAcknowledgeComs())
-        {
-            eventChoice = 1;
-            eventTimer.resetTimer();
-            return true;
-        }
-        else if (eventTimer.checkTimer())
-        {
-            eventChoice = 2;
-            eventTimer.resetTimer();
-            return true;
-        }
-        else
-            return false;
+        //if (uIHandler.getAcknowledgeComs())
+        //{
+        //    eventChoice = 1;
+        //    eventTimer.resetTimer();
+        //    return true;
+        //}
+        //else if (eventTimer.checkTimer())
+        //{
+        //    eventChoice = 2;
+        //    eventTimer.resetTimer();
+        //    return true;
+        //}
+        //else
+            //return false;
     }
 
     private void changeObjective(string name)
     {
         currentObjective = objectives[name];
-        uIHandler.setCurrentObjective(currentObjective);
+        //uIHandler.setCurrentObjective(currentObjective);
         wayPointAbstraction();
     }
 
