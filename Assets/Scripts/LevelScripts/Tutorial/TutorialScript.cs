@@ -117,7 +117,7 @@ public class TutorialScript : MonoBehaviour
         teleporterCam2.Priority = 2;
         playerCam.Priority = 1;
         //turns on the transport beam
-        teleporterController1.triggerBeam();
+        teleporterController2.triggerBeam();
         //moves player off pad
         player.transform.position = Vector2.zero;
         //returns to main menu

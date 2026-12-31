@@ -24,6 +24,7 @@ public class TeleporterController : MonoBehaviour
     private List<SpriteRenderer> srLines = new List<SpriteRenderer>();
     private Coroutine moveLinesCoroutine;
     private Coroutine transportBeamCoroutine;
+    private Coroutine shiftBeamCoroutine;
     private bool playerOnPad = false;
     // Start is called before the first frame update
     void Start()
@@ -67,12 +68,6 @@ public class TeleporterController : MonoBehaviour
                 line.color = c;
             }
         }
-
-        if (beamOn)
-        {
-            if (transportBeamCoroutine == null)
-                transportBeamCoroutine = StartCoroutine(teleportBeam());
-        }
     }
 
     private IEnumerator teleportBeam()
@@ -81,18 +76,9 @@ public class TeleporterController : MonoBehaviour
         audioSource.Play();
         particleSystem.Play();
         createBeam();
-        Coroutine shiftBeamCoroutine = StartCoroutine(shiftBeam());
+        shiftBeamCoroutine = StartCoroutine(shiftBeam());
         yield return new WaitForSeconds(beamDisplayTime);
-        particleSystem.Stop();
-        if (shiftBeamCoroutine != null)
-        {
-            StopCoroutine(shiftBeamCoroutine);
-        }
-        shiftBeamCoroutine = null;
         destroyBeam();
-        audioSource.Stop();
-        beamOn = false;
-        transportBeamCoroutine = null;
         yield return null;
     }
 
@@ -114,6 +100,16 @@ public class TeleporterController : MonoBehaviour
         {
             Destroy(transportBeam);
             transportBeam = null;
+            audioSource.Stop();
+            beamOn = false;
+            StopCoroutine(transportBeamCoroutine);
+            transportBeamCoroutine = null;
+            particleSystem.Stop();
+            if (shiftBeamCoroutine != null)
+            {
+                StopCoroutine(shiftBeamCoroutine);
+            }
+            shiftBeamCoroutine = null;
         }
     }
 
@@ -160,12 +156,16 @@ public class TeleporterController : MonoBehaviour
 
     public void triggerBeam()
     {
-        beamOn = true;
+        if (transportBeamCoroutine == null)
+            transportBeamCoroutine = StartCoroutine(teleportBeam());
     }
 
     public void forceBeamOff()
     {
-        beamOn = false;
+        if (transportBeamCoroutine != null)
+        {
+            destroyBeam();
+        }
     }
 
     public void setPlayerOnPad(bool playerOnPad)
