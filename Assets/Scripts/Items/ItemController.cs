@@ -69,7 +69,7 @@ public class ItemController : ObjectController
         base.Start();
         originalScale = transform.localScale;
 
-        parented = transform.parent != null;
+        parented = isParented();
         if (parented)
             parentedFlags();
         else
@@ -79,7 +79,7 @@ public class ItemController : ObjectController
     // Update is called once per frame
     public override void FixedUpdate()
     {
-        parented = transform.parent != null;
+        parented = isParented();
         if (parented)
         {
             if (!parentLatch)
@@ -201,6 +201,14 @@ public class ItemController : ObjectController
             transform.position = offsetPos + parallel * offset;
             yield return null;
         }
+    }
+
+    private bool isParented()
+    {
+        return transform.parent != null && 
+            (transform.parent.gameObject.layer == LayerMask.NameToLayer("player") ||
+            transform.parent.gameObject.layer == LayerMask.NameToLayer("npc")     ||
+            transform.parent.gameObject.layer == LayerMask.NameToLayer("enemy"));
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

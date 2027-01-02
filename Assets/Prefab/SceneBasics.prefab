@@ -540,6 +540,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 878327530935897299}
+  - component: {fileID: 2142785451703142826}
+  - component: {fileID: 5078651644171157249}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -562,6 +564,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7437335958360382111}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2142785451703142826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8279485689411568433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6e9ed1e28bac743820de66f0268fa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &5078651644171157249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8279485689411568433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 493dea2834b0a8c43a5b91dfbf3f4840, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverlayShaderController
+  ui: {fileID: 9154514571243617240}
+  pauseMaterial: {fileID: 2100000, guid: 80b00625ddd20954b8d366af4e41eb11, type: 2}
+  pauseLineCount: 1000
+  normalLineCount: 1500
+  pauseVariation: 1.2
+  normalVariation: 0.4
 --- !u!1001 &357963261774263846
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -593,12 +625,12 @@ PrefabInstance:
     - target: {fileID: 4547183111475427440, guid: 98bd757dea9151e40914a160539cb8d3,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 29.00551
+      value: 115.22551
       objectReference: {fileID: 0}
     - target: {fileID: 4547183111475427440, guid: 98bd757dea9151e40914a160539cb8d3,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.174931
+      value: 5.00493
       objectReference: {fileID: 0}
     - target: {fileID: 4547183111475427440, guid: 98bd757dea9151e40914a160539cb8d3,
         type: 3}
@@ -650,7 +682,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8655747705008418609, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4547183111475427440, guid: 98bd757dea9151e40914a160539cb8d3,
@@ -964,6 +997,7 @@ PrefabInstance:
     - {fileID: 4051108221603673209, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 1215137040968436973, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 6835320419788364662, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
+    - {fileID: 8655747705008418609, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1466,6 +1500,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 4051108221603673209, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 6835320419788364662, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
+    - {fileID: 8655747705008418609, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1613,6 +1648,7 @@ PrefabInstance:
     - {fileID: 4051108221603673209, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 1215137040968436973, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 6835320419788364662, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
+    - {fileID: 8655747705008418609, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1738,12 +1774,18 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 5824118248603265879}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 9154514571243617240}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96bde9c814e236a41b93b8dacbcfd677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &9154514571243617240 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3447561381535207567, guid: 475f7c1040520e14ca84332724842bc1,
+    type: 3}
+  m_PrefabInstance: {fileID: 5824118248603265879}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6086390299974012705
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2054,6 +2096,7 @@ PrefabInstance:
     - {fileID: 4051108221603673209, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 6835320419788364662, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     - {fileID: 1215137040968436973, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
+    - {fileID: 8655747705008418609, guid: 98bd757dea9151e40914a160539cb8d3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

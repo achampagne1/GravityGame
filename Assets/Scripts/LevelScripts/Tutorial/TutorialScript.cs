@@ -3,11 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/**
- ****Level mangment rules****
- *all wait until events must be wrapped in as an objective. they dont need to have text ascociated but must be wrapped
- *the only exception is aknowledge or wait
- **/
+
 public class TutorialScript : MonoBehaviour
 {
     [SerializeField] private bool playScript = false;
