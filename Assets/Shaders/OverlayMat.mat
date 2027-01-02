@@ -43,9 +43,10 @@ Material:
     - _Intensity: 0.5
     - _ScrollSpeed: 10
     - _Spacing: 3
+    - _Tear: 0
     - _TearSpeed: 0.2
     - _TearWidth: 0.02
-    - _UnscaledTime: 179.30745
+    - _UnscaledTime: 25.391861
     - _Variation: 0.3
     m_Colors: []
   m_BuildTextureStacks: []
