@@ -498,13 +498,15 @@ MonoBehaviour:
   knockBackDuration: 0.1
   groundedGracePeriod: 0.1
   hitMarkCenter: {x: -2, y: 2.5}
-  interactRange: 1
+  interactRange: 2.5
   space: 0
   footStepIndex: 0
   jetPackForce: 30
   groundSmokeTime: 0.5
   footOffset: 0.1
   relaxTime: 5
+  jetPackFuelCost: 100
+  jetPackFuelRechargeRate: 10
   landingSmoke: {fileID: 8098803252328287543, guid: 9e37d826df48111448919318eaf8a42f,
     type: 3}
   jetPackFlame: {fileID: 3859246152096219491, guid: e73ac5e7184a70d40be4d842179e59a0,

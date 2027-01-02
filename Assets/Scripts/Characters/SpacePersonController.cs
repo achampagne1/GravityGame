@@ -16,6 +16,8 @@ public class SpacePersonController : CharacterController
     [SerializeField] private float groundSmokeTime = .5f;
     [SerializeField] private float footOffset = .1f;
     [SerializeField] private float relaxTime = 5f;
+    [SerializeField] private float jetPackFuelCost = 1.0f;
+    [SerializeField] private float jetPackFuelRechargeRate = 1.0f;
     [SerializeField] private GameObject landingSmoke;
     [SerializeField] private GameObject jetPackFlame;
     [SerializeField] private Vector2 flameOffset = new Vector2(-4.25f, -6.5f);
@@ -141,6 +143,10 @@ public class SpacePersonController : CharacterController
 
         if (hoverFlag)
             useFuel();
+
+        if (isGrounded)
+            rechargeFuel();
+
         hover = hoverFlag ? new Vector2(rotatedX * jetPackForce, rotatedY * jetPackForce) : Vector2.zero; //avoid new
     }
 
@@ -183,11 +189,18 @@ public class SpacePersonController : CharacterController
 
     private void useFuel()
     {
-        float fuelConsumptionRate = 10f;
-          currentFuel -= fuelConsumptionRate * Time.deltaTime; 
+        currentFuel -= jetPackFuelCost * Time.deltaTime; 
 
         if (currentFuel < 0)
             currentFuel = 0; 
+    }
+
+    private void rechargeFuel()
+    {
+        currentFuel += jetPackFuelRechargeRate * Time.deltaTime;
+
+        if (currentFuel > maxFuel)
+            currentFuel = maxFuel;
     }
 
     protected override IEnumerator die()
