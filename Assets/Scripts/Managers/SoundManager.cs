@@ -2,10 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
-using UnityEngine.Rendering;
-using System.Xml;
 using System;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class Gain : MonoBehaviour
 {
@@ -56,26 +53,20 @@ public class SoundManager : MonoBehaviour
 
     public GameObject playSound(AudioClip sound, Transform location, float volume)
     {
-        GameObject soundObjectReturn = null;
-        StartCoroutine(soundBasics(sound, location, volume, soundObject =>
+        GameObject soundObject = createSoundObject(sound, location, volume, false);
+        StartCoroutine(soundBasics(soundObject, location, volume, soundObjectToDestroy =>
         {
-            AudioSource sound = soundObject.GetComponent<AudioSource>();
-            float clipLength = sound.clip.length;
-            Destroy(sound.gameObject, clipLength);
-            soundObjectReturn = soundObject;
+            AudioSource audioSource = soundObjectToDestroy.GetComponent<AudioSource>();
+            Destroy(soundObjectToDestroy, audioSource.clip.length);
         }));
-        return soundObjectReturn;
+        return soundObject;
     }
 
     public GameObject playLoop(AudioClip sound, GameObject spawningObject, float volume)
     {
-        GameObject soundObjectReturn = null;
-        StartCoroutine(soundBasics(sound, spawningObject.transform, volume, soundObject =>
-        {
-            soundObject.GetComponent<AudioSource>().loop = true;
-            soundObjectReturn = soundObject;
-        }));
-        return soundObjectReturn;
+        GameObject soundObject = createSoundObject(sound, spawningObject.transform, volume, true);
+        StartCoroutine(soundBasics(soundObject, spawningObject.transform, volume, null));
+        return soundObject;
     }
 
     public void stopLoop(GameObject soundObject)
@@ -83,7 +74,7 @@ public class SoundManager : MonoBehaviour
         Destroy(soundObject);
     }
 
-    private IEnumerator soundBasics(AudioClip sound, Transform location, float gain, Action<GameObject> callback)
+    private GameObject createSoundObject(AudioClip sound, Transform location, float gain, bool loop)
     {
         GameObject soundObject = new GameObject("SoundFX");
 
@@ -91,13 +82,22 @@ public class SoundManager : MonoBehaviour
         soundObject.transform.localPosition = Vector3.zero;
 
         AudioSource soundFx = soundObject.AddComponent<AudioSource>();
+        soundFx.loop = loop;
         soundObject.AddComponent<Gain>().gain = gain;
-
         soundFx.clip = sound;
 
-        while (center == null)
+        return soundObject;
+    }
+
+    private IEnumerator soundBasics(GameObject soundObject, Transform location, float gain, Action<GameObject> callback)
+    {
+        while (center == null && soundObject != null)
             yield return new WaitForSeconds(0.5f);
 
+        if (soundObject == null)
+            yield break;
+
+        AudioSource soundFx = soundObject.GetComponent<AudioSource>();
         soundFx.volume = calculateVolume(location, center, gain);
 
         soundFx.Play();

@@ -13,14 +13,19 @@ public class ElectricFenceController : HazardController
     private Coroutine newFrame;
     private Coroutine forceLocalAddedReset;
     private int currentFrameIndex = 0;
+    private GameObject soundFx;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Awake()
+    {
+        soundFx = SoundManager.instance.playLoop(audioClip, gameObject, volume);
+    }
+
     protected override void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         newFrame = StartCoroutine(chooseNewFrame());
         base.Start();
-        SoundManager.instance.playLoop(audioClip, gameObject, volume);
     }
 
     private IEnumerator chooseNewFrame()
@@ -58,5 +63,22 @@ public class ElectricFenceController : HazardController
         yield return new WaitForSeconds(stunTime);
         characterController.setForceLocalAdded(false);
         forceLocalAddedReset = null;
+    }
+
+    public void startSound()
+    {
+        if(soundFx == null)
+        {
+            soundFx = SoundManager.instance.playLoop(audioClip, gameObject, volume);
+        }
+    }
+
+    public void stopSound()
+    {
+        if(soundFx != null)
+        {
+            SoundManager.instance.stopLoop(soundFx);
+            soundFx = null;
+        }
     }
 }
